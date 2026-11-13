@@ -1,0 +1,263 @@
+[
+  {
+    "id": "1hqrw9j",
+    "title": "[TOMT][ Music][80s-90s] Out here on my own?",
+    "subreddit": "tipofmytongue",
+    "selftext": "I heard this song at work today that was really catchy. It sounded vaguely 80-90s-ish with synth instrumentals and a female vocalist. Very smooth like, not aggressive or rock or anything like that. I couldn't understand what exactly what she was singing but the chorus sounded almost like. \n\n'Oooo...osama~ I am here on my own~\n\nOr\n\n'Oooo...I'm own my own...I'm out here on my own~'\n\nSearching 'Here on my own' om Google is giving me that song from Fame which it is not. Please help!\n\nEDIT 1: https://voca.ro/13sLGDhzXgeu this is about as close I can get to recalling how that bar sounded.))",
+    "segments": {
+      "lyrics": [
+        {
+          "text": "Oooo...osama~ I am here on my own~",
+          "alternatives": ["Oooo...I'm own my own...I'm out here on my own~"]
+        }
+      ],
+      "title": [
+        {"text": "Out here on my own"}
+      ],
+      "artist": [],
+      "genre": [
+        {"text": "rock", "negated": true}
+      ],
+      "era": [
+        {"text": "80s-90s", "start": 1980, "end": 1999}
+      ],
+      "language": [],
+      "vocals": [
+        {"text": "female vocalist", "value": "female"}
+      ],
+      "topic": [],
+      "excluded_songs": [
+        {"text": "that song from Fame"}
+      ]
+    }
+  },
+  {
+    "id": "1hqstu9",
+    "title": "[TOMT][Song][>2016] A song about the new year by a European band",
+    "subreddit": "tipofmytongue",
+    "selftext": "I remember hearing that the band formed as a joke to perform at an office party, but then they later became a fairly popular band in their country.  The band has a male singer.  I think I remember one of the words (or maybe the only word) in the name of the band meant \"duck\".  The band might be Croatian, but I can't remember.  I don't know how old the original song is, but I 'm pretty sure it was re-recorded as a duet with a female singer and that version was released around the end of 2015.\n\nThanks in advance to anyone who tries to find this for me and I apologize if any of the details I'm remembering are incorrect.",
+    "segments": {
+      "lyrics": [],
+      "title": [],
+      "artist": [
+        {"text": "one of the words (or maybe the only word) in the name of the band meant \"duck\"", "relation": "clue"},
+        {"text": "the band formed as a joke to perform at an office party", "relation": "clue"},
+        {"text": "The band might be Croatian", "relation": "clue"}
+      ],
+      "genre": [],
+      "era": [
+        {"text": ">2016", "start": 2016, "end": null},
+        {"text": "released around the end of 2015", "start": 2015, "end": 2015}
+      ],
+      "language": [
+        {"text": "The band might be Croatian", "value": "Croatian"}
+      ],
+      "vocals": [
+        {"text": "The band has a male singer", "value": "male"},
+        {"text": "a duet with a female singer", "value": "female"}
+      ],
+      "topic": [
+        {"text": "A song about the new year"}
+      ],
+      "excluded_songs": []
+    }
+  },
+  {
+    "id": "1hqrxvo",
+    "title": "[TOMT] Song with a phrase something like \"Once upon a dream\" in it, but I feel like it was from a 1980s movie.",
+    "subreddit": "tipofmytongue",
+    "selftext": "Note: It's not the song \"Once upon a dream.\" The last word may be something different.  \nI'm pretty positive \"Once upon a\" or something like that was in it.  \nIt was a slower-paced / more dream-like song.  \nI want to say it sounded similar to something by Limahl.\n\nThanks.",
+    "segments": {
+      "lyrics": [
+        {"text": "Once upon a", "alternatives": []}
+      ],
+      "title": [],
+      "artist": [
+        {"text": "Limahl", "relation": "similar"}
+      ],
+      "genre": [],
+      "era": [
+        {"text": "1980s movie", "start": 1980, "end": 1989}
+      ],
+      "language": [],
+      "vocals": [],
+      "topic": [],
+      "excluded_songs": [
+        {"text": "Once upon a dream"}
+      ]
+    }
+  },
+  {
+    "id": "1hqs3en",
+    "title": "[TOMT] A song on YouTube about Dr. Who",
+    "subreddit": "tipofmytongue",
+    "selftext": "It was a fan made song that was animated. I only remember a few lines from it like the chorus which was just \"Doctor Who\" repeated over and over.",
+    "segments": {
+      "lyrics": [
+        {"text": "Doctor Who"}
+      ],
+      "title": [],
+      "artist": [],
+      "genre": [],
+      "era": [],
+      "language": [],
+      "vocals": [],
+      "topic": [{
+        "text": "A song on Youtube about Dr. Who"
+      }],
+      "excluded_songs": []
+    }
+  },
+  {
+    "id": "1hqsn5b",
+    "title": "[TOMT] [SONG] A song or album cover art that has a cassette in the middle and a kind of warm red around it.\n",
+    "subreddit": "tipofmytongue",
+    "selftext": "I forgot the name of the song, and all I can remember is the album/song cover art, it was also used for nostalgic purposes but didn't have any relations to it.",
+    "segments": {
+      "lyrics": [],
+      "title": [],
+      "artist": [],
+      "genre": [],
+      "era": [],
+      "language": [],
+      "vocals": [],
+      "topic": [
+        {"text": "it was also used for nostalgic purposes"}
+      ],
+      "excluded_songs": []
+    }
+  },
+  {
+    "id": "1hqrrcz",
+    "title": "2010s i think emo electronic song",
+    "subreddit": "NameThatSong",
+    "selftext": "So ive been looking for this song for a bit now with no success so im trying here😓 all i have is a few things i dont remember a lot from the song but what i do know is that the song is very electro based and the cover is like a pixel art cat looking thing throwing smth or having his hands/paws aimed at the floor and the title had smth like “i dont wanna” probably more like “i dont wanna be here” please help!!!",
+    "segments": {
+      "lyrics": [],
+      "title": [
+        {"text":"i dont wanna", "alternatives":["i dont wanna be here"]}
+      ],
+      "artist": [],
+      "genre": [
+        {"text": "electronic"}
+      ],
+      "era": [
+        {"text": "2010s", "start":2010, "end":2019}
+      ],
+      "language": [],
+      "vocals": [],
+      "topic": [],
+      "excluded_songs": []
+    }
+  },
+  {
+    "id": "1hqtwx7",
+    "title": "Classical or movie piece, similar to Requiem",
+    "subreddit": "NameThatSong",
+    "selftext": "Hey, wondering if someone can help me with this earworm. \n\n  \nI've got a classical piece stuck in my head that has very similar opening two chords (and rhythm) to the following: [https://www.youtube.com/watch?v=37MQJTy4XCE](https://www.youtube.com/watch?v=37MQJTy4XCE)\n\nI thought it may have been Mozart's requiem but that's not it (definitely has similar vibes). Been delving down a youtube rabbit-hole and struggling, but am sure the two chords and the orchestration is so similar to the above. The following two chords are higher (in my head) rather than repeated, i've tried to capture it and the rhythm in the sequencer link here: [https://onlinesequencer.net/4381178](https://onlinesequencer.net/4381178)\n\n\n\nSorry not a lot to go on, hopefully someone can piece together what i'm driving at. I'm sure it's incredibly famous, i just can't remember it for the life of me. ",
+    "segments": {
+      "lyrics": [],
+      "title": [],
+      "artist": [],
+      "genre": [
+        {"text": "classical"},
+        {"text": "movie"}
+      ],
+      "era": [],
+      "language": [],
+      "vocals": [
+        {"text":"I thought it may have been Mozart's requiem", "value": "instrumental"}
+      ],
+      "topic": [],
+      "excluded_songs": [
+        {"text": "Requiem"}
+      ]
+    }
+  },
+  {
+    "id": "1hqv8ef",
+    "title": "Mid 2010s-era song?? I've heard this song a million times at Pittsburgh Pirates games and cannot find it at all",
+    "subreddit": "NameThatSong",
+    "selftext": "Video at the Pirates stadium with the song - [https://youtu.be/48E6WT703cQ?feature=shared](https://youtu.be/48E6WT703cQ?feature=shared)",
+    "segments": {
+      "lyrics": [],
+      "title": [],
+      "artist": [],
+      "genre": [],
+      "era": [
+        {"text": "Mid 2010s-era", "start":2010, "end":2019}
+      ],
+      "language": [],
+      "vocals": [],
+      "topic": [],
+      "excluded_songs": []
+    }
+  },
+  {
+    "id": "1i1kh2m",
+    "title": "[TOMT]going crazy trying to find song",
+    "subreddit": "tipofmytongue",
+    "selftext": "Heard this song when my morning alarm went off two weeks ago....first time that I ever heard it. It has a female vocalist, is up tempo, and I presume that it is Indie pop. Due to its very common hook, \"never gonna give you up\", I keep getting Rick Rolled. I have searched and searched, but to no avail. The lyrics that led up to the hook in one of the stanzas went something like, \"You make me lose control, deep inside my soul, my bones...never gonna give you up.\" Desperately needing help finding this song...lol",
+    "segments": {
+      "lyrics": [
+        {
+          "text": "never gonna give you up"
+        },
+        {
+          "text": "You make me lose control, deep inside my soul, my bones...never gonna give you up"
+        }
+      ],
+      "title": [],
+      "artist": [],
+      "genre": [
+        {
+          "text": "Indie pop"
+        }
+      ],
+      "era": [],
+      "language": [],
+      "vocals": [
+        {
+          "text": "female vocalist",
+          "value": "female"
+        }
+      ],
+      "topic": [],
+      "excluded_songs": []
+    }
+  },
+  {
+    "id": "1itln51",
+    "title": "'break in the back of my heart'",
+    "subreddit": "NameThatSong",
+    "selftext": "Looking for a song on YouTube, rock song. All that I can remember is in the chorus it picks up and it says moving in the way you do I just want to be with you but I can't afford another break in the back of my heart. \n\nI don't think it was a big artist, or maybe just not popular in the US?",
+    "segments": {
+      "lyrics": [
+        {
+          "text": "moving in the way you do I just want to be with you but I can't afford another break in the back of my heart"
+        }
+      ],
+      "title": [],
+      "artist": [
+        {
+          "text": "I don't think it was a big artist",
+          "relation": "clue"
+        },
+        {
+          "text": "not popular in the US",
+          "relation": "clue"
+        }
+      ],
+      "genre": [
+        {
+          "text": "rock"
+        }
+      ],
+      "era": [],
+      "language": [],
+      "vocals": [],
+      "topic": [],
+      "excluded_songs": []
+    }
+  }
+]

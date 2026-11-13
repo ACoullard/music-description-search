@@ -1,0 +1,193 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "segmentation_schema.json",
+  "title": "Song-ID query segmentation",
+  "description": "One record per Reddit post. Every `text` value is copied verbatim from the post (title + selftext), typos and all, so it can be verified as an exact substring. Only `start`/`end`/`value`/`relation`/`certain`/`negated` are interpretations. Every field is a list; use [] when the post says nothing about it.",
+  "type": "object",
+  "required": ["id", "title", "segments"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Reddit post id, e.g. \"1hqrw9j\"."
+    },
+    "title": {
+      "type": "string",
+      "description": "Post title, verbatim. For orientation only; not an output of segmentation."
+    },
+    "subreddit": {
+      "type": "string",
+      "description": "Source subreddit. Reference only."
+    },
+    "selftext": {
+      "type": "string",
+      "description": "Post body, verbatim. Reference only."
+    },
+    "segments": {"$ref": "#/$defs/segments"}
+  },
+  "$defs": {
+    "span": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Exact substring of the post title or selftext."
+    },
+    "segments": {
+      "type": "object",
+      "required": ["lyrics", "title", "artist", "genre", "era", "language", "vocals", "topic", "excluded_songs"],
+      "additionalProperties": false,
+      "properties": {
+        "lyrics": {
+          "description": "Words the user believes are sung in the song. Most important field. One item per remembered line or phrase. All lyrics are treated as uncertain (misheard or misremembered). Exclude song titles the user rules out (see excluded_songs) and descriptions of the lyrics' meaning (see topic).",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["text"],
+            "additionalProperties": false,
+            "properties": {
+              "text": {
+                "$ref": "#/$defs/span",
+                "description": "The remembered lyric, verbatim, including vocables and misspellings (e.g. \"Oooo...osama~ I am here on my own~\")."
+              },
+              "alternatives": {
+                "type": "array",
+                "items": {"$ref": "#/$defs/span"},
+                "default": [],
+                "description": "Other versions the user offers for the same line (\"...or...\"). Omit when none."
+              }
+            }
+          }
+        },
+        "title": {
+          "description": "The song's title as the user remembers or guesses it, in full or in part (\"the title had smth like 'i dont wanna'\"). Not the Reddit post title. Titles the user rules out go in excluded_songs.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["text"],
+            "additionalProperties": false,
+            "properties": {
+              "text": {
+                "$ref": "#/$defs/span",
+                "description": "The remembered title, verbatim."
+              },
+              "alternatives": {
+                "type": "array",
+                "items": {"$ref": "#/$defs/span"},
+                "default": [],
+                "description": "Other versions the user offers for the same title (\"...or...\"). Omit when none."
+              }
+            }
+          }
+        },
+        "artist": {
+          "description": "Anything said about who performs the song.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["text", "relation"],
+            "additionalProperties": false,
+            "properties": {
+              "text": {"$ref": "#/$defs/span"},
+              "relation": {
+                "enum": ["similar", "clue", "not"],
+                "description": "similar: a named artist the user thinks performs it or that it sounds like (\"I believe it was Chris Brown\", \"similar to Limahl\"). clue: description of the artist without a name (\"band formed as a joke\", \"band might be Croatian\"). not: user rules this artist out."
+              }
+            }
+          }
+        },
+        "genre": {
+          "description": "Named musical genres or styles (rock, synth-pop, EDM, bossa nova, emo). Not instrumentation or mood.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["text"],
+            "additionalProperties": false,
+            "properties": {
+              "text": {"$ref": "#/$defs/span"},
+              "negated": {
+                "type": "boolean",
+                "default": false,
+                "description": "true if the user says it is NOT this genre (\"not aggressive or rock\"). Omit when false."
+              }
+            }
+          }
+        },
+        "era": {
+          "description": "When the song was released or popular, including indirect cues (\"from a 1980s movie\"). Not when the user heard it, unless that is the only time cue.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["text", "start", "end"],
+            "additionalProperties": false,
+            "properties": {
+              "text": {"$ref": "#/$defs/span"},
+              "start": {
+                "type": ["integer", "null"],
+                "description": "First year of the range, inclusive. \"80s\" -> 1980. null if open-ended (\"before 2000\")."
+              },
+              "end": {
+                "type": ["integer", "null"],
+                "description": "Last year of the range, inclusive. \"80s-90s\" -> 1999. null if open-ended (\">2016\")."
+              }
+            }
+          }
+        },
+        "language": {
+          "description": "Language the song is sung in, stated (\"the song is in English\") or implied by artist nationality (\"the band might be Croatian\").",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["text", "value"],
+            "additionalProperties": false,
+            "properties": {
+              "text": {"$ref": "#/$defs/span"},
+              "value": {
+                "type": "string",
+                "description": "Language name in English, e.g. \"English\", \"Croatian\", \"Japanese\"."
+              }
+            }
+          }
+        },
+        "vocals": {
+          "description": "Who sings, as described by the user.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["text", "value"],
+            "additionalProperties": false,
+            "properties": {
+              "text": {"$ref": "#/$defs/span"},
+              "value": {
+                "enum": ["male", "female", "group", "child", "instrumental", "other"],
+                "description": "instrumental: user says there are no vocals. other: anything not covered (e.g. robotic/vocoded voice)."
+              }
+            }
+          }
+        },
+        "topic": {
+          "description": "What the song is about, in the user's words (\"a song about the new year\"). Not the lyrics themselves.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["text"],
+            "additionalProperties": false,
+            "properties": {
+              "text": {"$ref": "#/$defs/span"}
+            }
+          }
+        },
+        "excluded_songs": {
+          "description": "Specific songs the user says it is NOT (often from their own failed searches).",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["text"],
+            "additionalProperties": false,
+            "properties": {
+              "text": {"$ref": "#/$defs/span"}
+            }
+          }
+        }
+      }
+    }
+  }
+}

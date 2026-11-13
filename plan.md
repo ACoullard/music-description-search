@@ -1,0 +1,2 @@
+- get a way to extract lyrics and possibly metadata from the queries
+- 
