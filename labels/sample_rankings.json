@@ -1,0 +1,362 @@
+[
+  {
+    "id": "1hqrw9j",
+    "answer": "Cruel Summer - Bananarama",
+    "ranking": [
+      {
+        "rank": 1,
+        "title": "Dancing On My Own",
+        "artist": "Robyn",
+        "relevance": 1
+      },
+      {
+        "rank": 2,
+        "title": "On My Own",
+        "artist": "Patti LaBelle & Michael McDonald",
+        "relevance": 1
+      },
+      {
+        "rank": 3,
+        "title": "Missing",
+        "artist": "Everything But The Girl",
+        "relevance": 0
+      },
+      {
+        "rank": 4,
+        "title": "Dreams",
+        "artist": "The Cranberries",
+        "relevance": 0
+      },
+      {
+        "rank": 5,
+        "title": "Smooth Operator",
+        "artist": "Sade",
+        "relevance": 0
+      }
+    ]
+  },
+  {
+    "id": "1hqstu9",
+    "answer": "Nauji Metai - Antis",
+    "ranking": [
+      {
+        "rank": 1,
+        "title": "Naujieji metai",
+        "artist": "Antis",
+        "relevance": 3
+      },
+      {
+        "rank": 2,
+        "title": "Zombiai",
+        "artist": "Antis",
+        "relevance": 1
+      },
+      {
+        "rank": 3,
+        "title": "Geltonas pasaulis",
+        "artist": "Antis",
+        "relevance": 1
+      },
+      {
+        "rank": 4,
+        "title": "Happy New Year",
+        "artist": "ABBA",
+        "relevance": 0
+      },
+      {
+        "rank": 5,
+        "title": "Kaip gyvenat?",
+        "artist": "Antis",
+        "relevance": 1
+      }
+    ]
+  },
+  {
+    "id": "1hqrxvo",
+    "answer": "Your Wildest Dreams - The Moody Blues",
+    "ranking": [
+      {
+        "rank": 1,
+        "title": "The NeverEnding Story",
+        "artist": "Limahl",
+        "relevance": 1
+      },
+      {
+        "rank": 2,
+        "title": "As the World Falls Down",
+        "artist": "David Bowie",
+        "relevance": 1
+      },
+      {
+        "rank": 3,
+        "title": "Once Upon a Long Ago",
+        "artist": "Paul McCartney",
+        "relevance": 1
+      },
+      {
+        "rank": 4,
+        "title": "Within You",
+        "artist": "David Bowie",
+        "relevance": 1
+      },
+      {
+        "rank": 5,
+        "title": "Too Shy",
+        "artist": "Kajagoogoo",
+        "relevance": 1
+      }
+    ]
+  },
+  {
+    "id": "1hqs3en",
+    "answer": "Doctor Who - Parry Gripp",
+    "ranking": [
+      {
+        "rank": 1,
+        "title": "Doctorin' the Tardis",
+        "artist": "The Timelords",
+        "relevance": 1
+      },
+      {
+        "rank": 2,
+        "title": "Exterminate, Regenerate",
+        "artist": "Chameleon Circuit",
+        "relevance": 1
+      },
+      {
+        "rank": 3,
+        "title": "Count the Shadows",
+        "artist": "Chameleon Circuit",
+        "relevance": 1
+      },
+      {
+        "rank": 4,
+        "title": "Type 40",
+        "artist": "Chameleon Circuit",
+        "relevance": 1
+      },
+      {
+        "rank": 5,
+        "title": "Doctor Who Theme",
+        "artist": "Ron Grainer",
+        "relevance": 0
+      }
+    ]
+  },
+  {
+    "id": "1hqsn5b",
+    "answer": "Notion - The Rare Occasions",
+    "ranking": [
+      {
+        "rank": 1,
+        "title": "Resonance",
+        "artist": "HOME",
+        "relevance": 1
+      },
+      {
+        "rank": 2,
+        "title": "snowfall",
+        "artist": "øneheart & reidenshi",
+        "relevance": 1
+      },
+      {
+        "rank": 3,
+        "title": "Mr. Blue Sky",
+        "artist": "Electric Light Orchestra",
+        "relevance": 0
+      },
+      {
+        "rank": 4,
+        "title": "Heat Waves",
+        "artist": "Glass Animals",
+        "relevance": 1
+      },
+      {
+        "rank": 5,
+        "title": "A Different Age",
+        "artist": "Current Joys",
+        "relevance": 1
+      }
+    ]
+  },
+  {
+    "id": "1hqrrcz",
+    "answer": "i hate it here - quinn",
+    "ranking": [
+      {
+        "rank": 1,
+        "title": "Sad Machine",
+        "artist": "Porter Robinson",
+        "relevance": 0
+      },
+      {
+        "rank": 2,
+        "title": "Pixel Galaxy",
+        "artist": "Snail's House",
+        "relevance": 1
+      },
+      {
+        "rank": 3,
+        "title": "Pop It",
+        "artist": "Anamanaguchi",
+        "relevance": 1
+      },
+      {
+        "rank": 4,
+        "title": "I Don't Wanna Be Here Anymore",
+        "artist": "Rise Against",
+        "relevance": 1
+      },
+      {
+        "rank": 5,
+        "title": "Shelter",
+        "artist": "Porter Robinson & Madeon",
+        "relevance": 0
+      }
+    ]
+  },
+  {
+    "id": "1hqtwx7",
+    "answer": "Sarabande - Handel",
+    "ranking": [
+      {
+        "rank": 1,
+        "title": "Don Giovanni Overture (K. 527)",
+        "artist": "Wolfgang Amadeus Mozart",
+        "relevance": 1
+      },
+      {
+        "rank": 2,
+        "title": "Symphony No. 3 'Eroica', I. Allegro con brio",
+        "artist": "Ludwig van Beethoven",
+        "relevance": 1
+      },
+      {
+        "rank": 3,
+        "title": "O Fortuna (Carmina Burana)",
+        "artist": "Carl Orff",
+        "relevance": 1
+      },
+      {
+        "rank": 4,
+        "title": "Symphony No. 25 in G minor, K. 183, I. Allegro con brio",
+        "artist": "Wolfgang Amadeus Mozart",
+        "relevance": 1
+      },
+      {
+        "rank": 5,
+        "title": "Messa da Requiem: Dies irae",
+        "artist": "Giuseppe Verdi",
+        "relevance": 1
+      }
+    ]
+  },
+  {
+    "id": "1hqv8ef",
+    "answer": "Black and Yellow (instrumental) - Wiz Khalifa",
+    "ranking": [
+      {
+        "rank": 1,
+        "title": "Kernkraft 400",
+        "artist": "Zombie Nation",
+        "relevance": 0
+      },
+      {
+        "rank": 2,
+        "title": "Turn Down for What",
+        "artist": "DJ Snake & Lil Jon",
+        "relevance": 1
+      },
+      {
+        "rank": 3,
+        "title": "Black and Yellow",
+        "artist": "Wiz Khalifa",
+        "relevance": 3
+      },
+      {
+        "rank": 4,
+        "title": "I'm Shipping Up to Boston",
+        "artist": "Dropkick Murphys",
+        "relevance": 0
+      },
+      {
+        "rank": 5,
+        "title": "Raise Your Glass",
+        "artist": "P!nk",
+        "relevance": 1
+      }
+    ]
+  },
+  {
+    "id": "1i1kh2m",
+    "answer": "Heavy - POWERS",
+    "ranking": [
+      {
+        "rank": 1,
+        "title": "Never Give Up",
+        "artist": "Sia",
+        "relevance": 1
+      },
+      {
+        "rank": 2,
+        "title": "Never Gonna Not Dance Again",
+        "artist": "P!nk",
+        "relevance": 1
+      },
+      {
+        "rank": 3,
+        "title": "Bones",
+        "artist": "MS MR",
+        "relevance": 1
+      },
+      {
+        "rank": 4,
+        "title": "Lose Control",
+        "artist": "Hedley",
+        "relevance": 0
+      },
+      {
+        "rank": 5,
+        "title": "Never Gonna Give You Up",
+        "artist": "Rick Astley",
+        "relevance": 0
+      }
+    ]
+  },
+  {
+    "id": "1itln51",
+    "answer": "Darkness - cadalay",
+    "ranking": [
+      {
+        "rank": 1,
+        "title": "Breakeven",
+        "artist": "The Script",
+        "relevance": 1
+      },
+      {
+        "rank": 2,
+        "title": "Over You",
+        "artist": "Daughtry",
+        "relevance": 0
+      },
+      {
+        "rank": 3,
+        "title": "Broken",
+        "artist": "Lifehouse",
+        "relevance": 1
+      },
+      {
+        "rank": 4,
+        "title": "Far Away",
+        "artist": "Nickelback",
+        "relevance": 1
+      },
+      {
+        "rank": 5,
+        "title": "Mr. Brightside",
+        "artist": "The Killers",
+        "relevance": 0
+      }
+    ]
+  }
+]
