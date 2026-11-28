@@ -18,25 +18,25 @@
     "edit_answer_window_s": 3600
   },
   "source": "https://arctic-shift.photon-reddit.com/api",
-  "run_utc": "2026-11-11T20:33:06.538442+00:00",
+  "run_utc": "2026-11-28T04:19:12.724523+00:00",
   "counts": {
     "tipofmytongue": {
-      "posts": 50,
-      "candidates": 14,
-      "with_answer": 8,
+      "posts": 600,
+      "candidates": 91,
+      "with_answer": 41,
       "signals": {
-        "bot_self_solved": 3,
-        "self_solved": 3,
-        "bot_point": 5
+        "bot_self_solved": 5,
+        "self_solved": 5,
+        "bot_point": 36
       }
     },
     "NameThatSong": {
-      "posts": 50,
-      "candidates": 21,
-      "with_answer": 3,
+      "posts": 600,
+      "candidates": 292,
+      "with_answer": 40,
       "signals": {
-        "automod_answered": 2,
-        "self_solved": 2,
+        "automod_answered": 39,
+        "self_solved": 10,
         "automod_edited": 1
       }
     }

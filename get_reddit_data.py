@@ -8,6 +8,7 @@ Usage:
   pip install requests
   python get_reddit_data.py
   python get_reddit_data.py --limit 10   # small test run
+  python get_reddit_data.py --after 2025-03-01 --before 2025-04-01   # other window
 """
 
 import argparse
@@ -50,7 +51,8 @@ OUT = Path("tot_data")
 RAW = OUT / "raw"
 
 REMOVED = ("[removed]", "[deleted]")
-BOT_AUTHORS = {"AutoModerator", "TipOfTheirTongue", "FloodgatesBot"}
+BOT_AUTHORS = {"AutoModerator", "TipOfTheirTongue", "FloodgatesBot", "RecognizeSong"}
+BOT_SIGNATURE = "I am a bot"
 
 # Title tags like [TOMT][SONG][1990s]; tags containing digits are dates.
 TITLE_TAG = re.compile(r"\[([^\]]*)\]")
@@ -78,7 +80,17 @@ SOLVE_SIGNALS = [
     ("op_answered", None, re.compile(r"!answered\b|\banswered!|^\W*answered\W*$", re.I)),
 ]
 
-SOLVED_WORDS = re.compile(r"\b(?:solved|answered)\b", re.I)
+SOLVED_WORDS = re.compile(r"\b(?:solved|answered|found(?: it)?)\b", re.I)
+# OP's confirmation names the answer itself ("Thanks, but I figured it out. It's X")
+# rather than accepting the comment it replies to.
+SELF_FOUND = re.compile(
+    r"(?<!you )\b(?:found it|figured it out)\b"
+    r"|\bI\s+(?:(?:finally|just|actually)\s+)?(?:found|figured)\b"
+    r"|^\W*solved\W+it\s+(?:is|was)\b", re.I)
+# AutoMod flags any "thanks" as solved, including "thanks, still searching".
+NOT_SOLVED = re.compile(
+    r"\bstill (?:searching|looking)\b|\b(?:isn't|is not|wasn't|was not) (?:it|the one|the song)\b",
+    re.I)
 
 
 # ----------------------------------------------------------------------------
@@ -238,7 +250,8 @@ def fetch_comments(post_id: str) -> list[dict]:
 
 
 def is_bot(c: dict) -> bool:
-    return c.get("author") in BOT_AUTHORS or c.get("distinguished") == "moderator"
+    return (c.get("author") in BOT_AUTHORS or c.get("distinguished") == "moderator"
+            or BOT_SIGNATURE in c.get("body", ""))
 
 
 def is_op(c: dict, post: dict) -> bool:
@@ -285,8 +298,10 @@ def locate_answer(signal: str, notice: dict, match: re.Match, by_id: dict,
     if signal == "automod_edited":
         return op_comment_near(notice, comments, post), None
     confirmation = notice if signal == "op_answered" else parent_of(notice, by_id)
-    if confirmation is None:
+    if confirmation is None or NOT_SOLVED.search(confirmation.get("body", "")):
         return None, None
+    if is_op(confirmation, post) and SELF_FOUND.search(confirmation.get("body", "")):
+        return confirmation, confirmation
     return answer_above(confirmation, by_id, post), confirmation
 
 
@@ -320,7 +335,15 @@ def main():
         description="Collect solved song-identification posts via Arctic Shift.")
     parser.add_argument("--limit", type=int, default=None,
                         help="max posts to fetch per subreddit (for test runs)")
+    parser.add_argument("--after", default=CONFIG["after"],
+                        help="inclusive start of window, YYYY-MM-DD (UTC)")
+    parser.add_argument("--before", default=CONFIG["before"],
+                        help="exclusive end of window, YYYY-MM-DD (UTC)")
     args = parser.parse_args()
+
+    default_window = (args.after, args.before) == (CONFIG["after"], CONFIG["before"])
+    tag = "" if default_window else f"_{args.after}_{args.before}"
+    CONFIG.update(after=args.after, before=args.before)
 
     (RAW / "trees").mkdir(parents=True, exist_ok=True)
     counts = {}
@@ -346,7 +369,8 @@ def main():
                        "with_answer": sum(v for k, v in signals.items() if k != "self_solved"),
                        "signals": dict(signals)}
 
-    with (OUT / "candidates.jsonl").open("w", encoding="utf-8") as f:
+    out_path = OUT / f"candidates{tag}.jsonl"
+    with out_path.open("w", encoding="utf-8") as f:
         for c in candidates:
             f.write(json.dumps(c) + "\n")
 
@@ -357,8 +381,8 @@ def main():
         "counts": counts,
         "note": "raw/ holds cached API responses; re-runs reuse them.",
     }
-    (OUT / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
-    print(f"\nDone: {len(candidates)} query/answer candidates -> {OUT/'candidates.jsonl'}")
+    (OUT / f"manifest{tag}.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    print(f"\nDone: {len(candidates)} query/answer candidates -> {out_path}")
 
 
 if __name__ == "__main__":

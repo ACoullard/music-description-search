@@ -151,49 +151,6 @@
     }
   },
   {
-    "id": "1hqtwx7",
-    "title": "Classical or movie piece, similar to Requiem",
-    "subreddit": "NameThatSong",
-    "selftext": "Hey, wondering if someone can help me with this earworm. \n\n  \nI've got a classical piece stuck in my head that has very similar opening two chords (and rhythm) to the following: [https://www.youtube.com/watch?v=37MQJTy4XCE](https://www.youtube.com/watch?v=37MQJTy4XCE)\n\nI thought it may have been Mozart's requiem but that's not it (definitely has similar vibes). Been delving down a youtube rabbit-hole and struggling, but am sure the two chords and the orchestration is so similar to the above. The following two chords are higher (in my head) rather than repeated, i've tried to capture it and the rhythm in the sequencer link here: [https://onlinesequencer.net/4381178](https://onlinesequencer.net/4381178)\n\n\n\nSorry not a lot to go on, hopefully someone can piece together what i'm driving at. I'm sure it's incredibly famous, i just can't remember it for the life of me. ",
-    "segments": {
-      "lyrics": [],
-      "title": [],
-      "artist": [],
-      "genre": [
-        {"text": "classical"},
-        {"text": "movie"}
-      ],
-      "era": [],
-      "language": [],
-      "vocals": [
-        {"text":"I thought it may have been Mozart's requiem", "value": "instrumental"}
-      ],
-      "topic": [],
-      "excluded_songs": [
-        {"text": "Requiem"}
-      ]
-    }
-  },
-  {
-    "id": "1hqv8ef",
-    "title": "Mid 2010s-era song?? I've heard this song a million times at Pittsburgh Pirates games and cannot find it at all",
-    "subreddit": "NameThatSong",
-    "selftext": "Video at the Pirates stadium with the song - [https://youtu.be/48E6WT703cQ?feature=shared](https://youtu.be/48E6WT703cQ?feature=shared)",
-    "segments": {
-      "lyrics": [],
-      "title": [],
-      "artist": [],
-      "genre": [],
-      "era": [
-        {"text": "Mid 2010s-era", "start":2010, "end":2019}
-      ],
-      "language": [],
-      "vocals": [],
-      "topic": [],
-      "excluded_songs": []
-    }
-  },
-  {
     "id": "1i1kh2m",
     "title": "[TOMT]going crazy trying to find song",
     "subreddit": "tipofmytongue",
@@ -257,6 +214,681 @@
       "language": [],
       "vocals": [],
       "topic": [],
+      "excluded_songs": []
+    }
+  },
+  {
+    "id": "1hqvo2h",
+    "title": "[TOMT][SONG] \"You ___ , You ___. You are SUCH a _____.\"  (Female vocals) Dick? Prick? Bitch? ",
+    "subreddit": "tipofmytongue",
+    "selftext": "This song has been in my head for the past couple years and I can't find it to save my life.   \nI can't remember if they sing \"Prick\" \"Dick\" or \"Bitch\"  - but the best I can recall is...   \n  \nfemale singer and possibly an acoustic track?   \n A slower song, maybe around 75 BPM.   \nIf I had to guess early 2000s, late 90s. ",
+    "segments": {
+      "lyrics": [
+        {"text": "You ___ , You ___. You are SUCH a _____."}
+      ],
+      "title": [],
+      "artist": [],
+      "genre": [],
+      "era": [
+        {"text": "early 2000s, late 90s", "start": 1995, "end": 2004}
+      ],
+      "language": [],
+      "vocals": [
+        {"text": "Female vocals", "value": "female"}
+      ],
+      "topic": [],
+      "excluded_songs": []
+    }
+  },
+  {
+    "id": "1hqvsmc",
+    "title": "[TOMT][SONG] A metal song about Judas",
+    "subreddit": "tipofmytongue",
+    "selftext": "Okay, sorry for how vague it will be but I remember listening to a song, by a metal band, about Judas, probably released in the 2010’s or late 2000’s…\n\nthe lyrics contained something like \"I will never blind the truth\" and the chorus went like \"Judas crown/fall(?), Iscariot!\"\n\nFor a moment I thought it was by the band \"Lion’s share\" but I couldn’t find the specific song…",
+    "segments": {
+      "lyrics": [
+        {"text": "I will never blind the truth"},
+        {"text": "Judas crown/fall(?), Iscariot!"}
+      ],
+      "title": [],
+      "artist": [
+        {"text": "Lion’s share", "relation": "similar"}
+      ],
+      "genre": [
+        {"text": "metal"}
+      ],
+      "era": [
+        {"text": "2010’s or late 2000’s", "start": 2005, "end": 2019}
+      ],
+      "language": [],
+      "vocals": [],
+      "topic": [
+        {"text": "about Judas"}
+      ],
+      "excluded_songs": []
+    }
+  },
+  {
+    "id": "1hqy5fm",
+    "title": "[TOMT] [SONG] Keep hearing this during football game broadcasts",
+    "subreddit": "tipofmytongue",
+    "selftext": "I keep hearing this song right before stations cut to ads mid-game. It starts with an upbeat electronic keyboard, before it sounds like a male sings the line \"Oh, do all the work\" or something like that.",
+    "segments": {
+      "lyrics": [
+        {"text": "Oh, do all the work"}
+      ],
+      "title": [],
+      "artist": [],
+      "genre": [],
+      "era": [],
+      "language": [],
+      "vocals": [
+        {"text": "a male sings", "value": "male"}
+      ],
+      "topic": [],
+      "excluded_songs": []
+    }
+  },
+  {
+    "id": "1hqyxl4",
+    "title": "[TOMT] I’m looking for a song from with the word beast in the lyrics",
+    "subreddit": "tipofmytongue",
+    "selftext": "I’m looking for a song from the early 2010s with the word beast in the lyrics. I remember one part of the song, it was something like “cause when the sun goes down something beast from town, from town, from town” and “you will bring the beast out” or something like that. I don’t know the artist but I do know that this was all over the Canadian radio stations in my area. Reddit, pls help.",
+    "segments": {
+      "lyrics": [
+        {"text": "cause when the sun goes down something beast from town, from town, from town"},
+        {"text": "you will bring the beast out"}
+      ],
+      "title": [],
+      "artist": [],
+      "genre": [],
+      "era": [
+        {"text": "early 2010s", "start": 2010, "end": 2014}
+      ],
+      "language": [],
+      "vocals": [],
+      "topic": [],
+      "excluded_songs": []
+    }
+  },
+  {
+    "id": "1hqzgaq",
+    "title": "Acoustic song ",
+    "subreddit": "NameThatSong",
+    "selftext": "I can only remember a little of the lyrics:\n\n“Just fall… i’ll ca-a-atch you” \n\nIt’s a comforting sweet song and the vocalist is a male.  Its singer songwriter.  Sort of reminds me of Copeland.  \n\nI can post more lyrics if i think of them but thats all I have at the moment u fortunately, I know that it is vague and not unique at all but if anyone knows I will be so happyyyy!\n\nThanks in advance!\n\nPS\nIts not really pop but theres no singer no singer songwriter or accoustic flair .",
+    "segments": {
+      "lyrics": [
+        {"text": "Just fall… i’ll ca-a-atch you"}
+      ],
+      "title": [],
+      "artist": [
+        {"text": "Copeland", "relation": "similar"}
+      ],
+      "genre": [
+        {"text": "Acoustic"},
+        {"text": "singer songwriter"},
+        {"text": "pop", "negated": true}
+      ],
+      "era": [],
+      "language": [],
+      "vocals": [
+        {"text": "the vocalist is a male", "value": "male"}
+      ],
+      "topic": [],
+      "excluded_songs": []
+    }
+  },
+  {
+    "id": "1hr0t6s",
+    "title": "[TOMT] Need help finding an old music video from high school ",
+    "subreddit": "tipofmytongue",
+    "selftext": "I have been searching for this group for over 10 years now and found this place. It is a band I would watch in high school between 2009-2012 on YouTube. They were foreign I am pretty sure, sang Screamo or Heavy Metal? The lead singer was white, bald, wearing a black button up with a red tie. The scene I remember the most was him sitting in a white room in a claw tub I think with blood singing \"die m**fer die you piece of s***\" pointing to the camera. I can not for the life of me find any evidence of this with all my searches, so hopefully someone knows this group.",
+    "segments": {
+      "lyrics": [
+        {"text": "die m**fer die you piece of s***"}
+      ],
+      "title": [],
+      "artist": [
+        {"text": "They were foreign I am pretty sure", "relation": "clue"}
+      ],
+      "genre": [
+        {"text": "Screamo"},
+        {"text": "Heavy Metal"}
+      ],
+      "era": [
+        {"text": "between 2009-2012", "start": null, "end": 2012}
+      ],
+      "language": [],
+      "vocals": [],
+      "topic": [],
+      "excluded_songs": []
+    }
+  },
+  {
+    "id": "1hr5sxr",
+    "title": "[TOMT] song eerily like Blink-182 and around that era ",
+    "subreddit": "tipofmytongue",
+    "selftext": "\nI cannot for the life of me remember any lyrics of this song but all I can remember is the guitar in it and maybe “everybody now” as one of the lyrics. I know that it was sort of rock late 90’s/2000s, so if anybody could list some artists or songs that possibly come to mind that would be great. I know the chorus has a section of words followed by something like “everybody now” and the guitar is distorted electric. The guitar is similar to blink 182 and other bands similar to them. ",
+    "segments": {
+      "lyrics": [
+        {"text": "everybody now"}
+      ],
+      "title": [],
+      "artist": [
+        {"text": "Blink-182", "relation": "similar"}
+      ],
+      "genre": [
+        {"text": "rock"}
+      ],
+      "era": [
+        {"text": "late 90’s/2000s", "start": 1995, "end": 2009}
+      ],
+      "language": [],
+      "vocals": [],
+      "topic": [],
+      "excluded_songs": []
+    }
+  },
+  {
+    "id": "1hr8a86",
+    "title": "[TOMT] [SONG] You said it before, said it before ",
+    "subreddit": "tipofmytongue",
+    "selftext": "A song came on the radio at work and it's been stuck in my head since but I can't find it for the life of me. It's a calm male voice and all I remember is it saying \"You said it before, said it before it's not a (something something something). I'm sure it's well known but I don't know it. I also thought it was saying seventy-four, seventy-four but that didn't turn up anything either.  ",
+    "segments": {
+      "lyrics": [
+        {"text": "You said it before, said it before it's not a (something something something)"},
+        {"text": "seventy-four, seventy-four"}
+      ],
+      "title": [],
+      "artist": [],
+      "genre": [],
+      "era": [],
+      "language": [],
+      "vocals": [
+        {"text": "calm male voice", "value": "male"}
+      ],
+      "topic": [],
+      "excluded_songs": []
+    }
+  },
+  {
+    "id": "1hr8xvu",
+    "title": "[TOMT] [Song] \"Ok Ok i'm not OK\"",
+    "subreddit": "tipofmytongue",
+    "selftext": "I've had this in my head for hours. It's NOT MCR. :)",
+    "segments": {
+      "lyrics": [
+        {"text": "Ok Ok i'm not OK"}
+      ],
+      "title": [],
+      "artist": [
+        {"text": "MCR", "relation": "not"}
+      ],
+      "genre": [],
+      "era": [],
+      "language": [],
+      "vocals": [],
+      "topic": [],
+      "excluded_songs": []
+    }
+  },
+  {
+    "id": "1hr9yb5",
+    "title": "[TOMT] I need help finding this song I listened to through June and July",
+    "subreddit": "tipofmytongue",
+    "selftext": "Please help me find this song the only lyrics I only remember are \"broken note like karaoke at the bar last night\" and the cover was teal with some kind of heart in a black background with a VHS affect I cannot find the name for it. ",
+    "segments": {
+      "lyrics": [
+        {"text": "broken note like karaoke at the bar last night"}
+      ],
+      "title": [],
+      "artist": [],
+      "genre": [],
+      "era": [],
+      "language": [],
+      "vocals": [],
+      "topic": [],
+      "excluded_songs": []
+    }
+  },
+  {
+    "id": "1hrba02",
+    "title": "[TOMT][Song] ‘Stay’ hard pop song, this should be easy",
+    "subreddit": "tipofmytongue",
+    "selftext": "I’m drawing a blank. It’s a pop song from the last few years I think, could be very recent. Guy singing. The chorus is the music building up to a hard ‘dum’ and the singer sings ‘Staaaaay’ for a long moment, or maybe some other word starting with an s. Then the next line of singing is a lot faster, something like ‘I need you I want you’. Then again. ",
+    "segments": {
+      "lyrics": [
+        {"text": "Staaaaay"},
+        {"text": "I need you I want you"}
+      ],
+      "title": [],
+      "artist": [],
+      "genre": [
+        {"text": "pop"}
+      ],
+      "era": [
+        {"text": "from the last few years I think, could be very recent", "start": 2020, "end": 2025}
+      ],
+      "language": [],
+      "vocals": [
+        {"text": "Guy singing", "value": "male"}
+      ],
+      "topic": [],
+      "excluded_songs": []
+    }
+  },
+  {
+    "id": "1hrc6o9",
+    "title": "[TOMT] emo/pop-punk song sang by a female. 2000-2010?",
+    "subreddit": "tipofmytongue",
+    "selftext": "included the lyrics along the lines of ‘howwww can you ___  ,how can you ___ , *something something* love me now’.\n\nthe singer kinda sounded like carly from icarly but it’s definitely not her . couldve been a lesser known band? i think the music video was set on a beach. i remember seeing it on kerrang a few times when i was younger i believe\nany help is appreciated thank you!!",
+    "segments": {
+      "lyrics": [
+        {"text": "howwww can you ___  ,how can you ___ , *something something* love me now"}
+      ],
+      "title": [],
+      "artist": [
+        {"text": "carly from icarly", "relation": "similar"},
+        {"text": "couldve been a lesser known band", "relation": "clue"}
+      ],
+      "genre": [
+        {"text": "emo"},
+        {"text": "pop-punk"}
+      ],
+      "era": [
+        {"text": "2000-2010", "start": 2000, "end": 2010}
+      ],
+      "language": [],
+      "vocals": [
+        {"text": "sang by a female", "value": "female"}
+      ],
+      "topic": [],
+      "excluded_songs": []
+    }
+  },
+  {
+    "id": "1hrfuw4",
+    "title": "[TOMT][SONG] “And I miss you when you’re…”",
+    "subreddit": "tipofmytongue",
+    "selftext": "It was a pop song I heard the other day and the chorus/refrain starts like “And I miss you when you’re near” or “And I miss you everywhere” or possibly “Cause I miss you when you…” or some variation.\n\nThe artist is a solo female and the music is upbeat and bouncy not sad or melancholy. The tone is more affectionate or longing. Her voice is relaxed and chill a little nasally and not too emotional.\n\nIf it helps I think it’s in iambic tetrameter(?), so stressed on every other syllable. So like “and I’LL miss YOU eveRYwhere”\n\nIt sounds like it would have came out the last few years. It wouldn’t be out of place on a tiktok video.\n\nNOT rap, country, EDM, R&B, instrumental, or ballad.\nNOT Cranberries, Gracie Abrams, Sade, Taylor Swift\n\nVOCAROO: https://voca.ro/1g696AqYNHDb",
+    "segments": {
+      "lyrics": [
+        {"text": "And I miss you when you’re near", "alternatives": ["And I miss you everywhere", "Cause I miss you when you…"]}
+      ],
+      "title": [],
+      "artist": [
+        {"text": "Cranberries", "relation": "not"},
+        {"text": "Gracie Abrams", "relation": "not"},
+        {"text": "Sade", "relation": "not"},
+        {"text": "Taylor Swift", "relation": "not"}
+      ],
+      "genre": [
+        {"text": "pop"},
+        {"text": "rap", "negated": true},
+        {"text": "country", "negated": true},
+        {"text": "EDM", "negated": true},
+        {"text": "R&B", "negated": true},
+        {"text": "ballad", "negated": true}
+      ],
+      "era": [
+        {"text": "came out the last few years", "start": 2020, "end": 2025}
+      ],
+      "language": [],
+      "vocals": [
+        {"text": "solo female", "value": "female"}
+      ],
+      "topic": [],
+      "excluded_songs": []
+    }
+  },
+  {
+    "id": "1hrgfx3",
+    "title": "Help me identify a song with the lyrics “I remember”",
+    "subreddit": "NameThatSong",
+    "selftext": "Help me \n\nMy girlfriend has this song stuck in her head and she’s dying to know what it is but all she knows is “Iiiiiiii remembeeeer”.\n\nHer description is that it sounds like a new popular song, the same kind of energy as an MGMT song. It’s not too fast like hard techno but it’s definitely not slow.\n\nI have searched all through Spotify, I’ve tried the Google chrome assistant and SoundHound and keep coming up short.\n\nShe works at a shopping centre and says she hears the song every morning on the system before all the shops open, so I would assume it is a new popular song. \n\nPlease help me 😭😭😭",
+    "segments": {
+      "lyrics": [
+        {"text": "Iiiiiiii remembeeeer", "alternatives": ["I remember"]}
+      ],
+      "title": [],
+      "artist": [
+        {"text": "MGMT", "relation": "similar"}
+      ],
+      "genre": [
+        {"text": "hard techno", "negated": true}
+      ],
+      "era": [
+        {"text": "a new popular song", "start": 2020, "end": 2025}
+      ],
+      "language": [],
+      "vocals": [],
+      "topic": [],
+      "excluded_songs": []
+    }
+  },
+  {
+    "id": "1hrgp4x",
+    "title": "Song containing the word somewhere, kinda sounds like it would be from fallout or just an old song in general",
+    "subreddit": "NameThatSong",
+    "selftext": "Song containing the word “somewhere”\n\nI’m looking for a song that has the word somewhere in it, kinda sounds like it would be from fallout, it’s really foggy but it sounds it has like trumpets or something like that, if anyone could help me that would be great, thank you.",
+    "segments": {
+      "lyrics": [
+        {"text": "somewhere"}
+      ],
+      "title": [],
+      "artist": [],
+      "genre": [],
+      "era": [],
+      "language": [],
+      "vocals": [],
+      "topic": [],
+      "excluded_songs": []
+    }
+  },
+  {
+    "id": "1hrkx4c",
+    "title": "Rock song or metal like song I heard at a Nike store ",
+    "subreddit": "NameThatSong",
+    "selftext": "So I was at a Nike store and they were playing this rock like metal song I’m really bad at identifying genres.Anyway I couldn’t hear it that well to hear the lyrics the best I heard was the singer was repeating the name Giselle like over and over again sorta in that yelling tone and there was smth else to it but the store was to loud to be able to tell and I could hear the drums were a big part of the song.I tried looking for help on google but I wasn’t able to lol (also sorry that’s not a lot of information but the song was really good and I want to find it, I can also try to answer questions the best I can from my memory)",
+    "segments": {
+      "lyrics": [
+        {"text": "Giselle"}
+      ],
+      "title": [],
+      "artist": [],
+      "genre": [
+        {"text": "rock"},
+        {"text": "metal"}
+      ],
+      "era": [],
+      "language": [],
+      "vocals": [],
+      "topic": [],
+      "excluded_songs": []
+    }
+  },
+  {
+    "id": "1hrv8pn",
+    "title": "Looking for an 80s electro song",
+    "subreddit": "NameThatSong",
+    "selftext": "Female vocalist, speaking the lyrics rather than singing.\n\nKeyboardist (I think male) playing the same riff over and over\n\nPossibly contains the lyrics \"It's getting harder now\" or \"it's getting hotter now\"\n\nI think it's reasonably famous, but I just can't think of what it is\n\n",
+    "segments": {
+      "lyrics": [
+        {"text": "It's getting harder now", "alternatives": ["it's getting hotter now"]}
+      ],
+      "title": [],
+      "artist": [],
+      "genre": [
+        {"text": "electro"}
+      ],
+      "era": [
+        {"text": "80s", "start": 1980, "end": 1989}
+      ],
+      "language": [],
+      "vocals": [
+        {"text": "Female vocalist", "value": "female"}
+      ],
+      "topic": [],
+      "excluded_songs": []
+    }
+  },
+  {
+    "id": "1hs31xz",
+    "title": "80's song with a female singer I heard long time ago.",
+    "subreddit": "NameThatSong",
+    "selftext": "I don't remember any lyrics of the song. It starts with the singer sing something like this twice: Sharurararara raa ra raa rara.\n\nIt's in english by the way. \n",
+    "segments": {
+      "lyrics": [
+        {"text": "Sharurararara raa ra raa rara"}
+      ],
+      "title": [],
+      "artist": [],
+      "genre": [],
+      "era": [
+        {"text": "80's", "start": 1980, "end": 1989}
+      ],
+      "language": [
+        {"text": "It's in english", "value": "English"}
+      ],
+      "vocals": [
+        {"text": "female singer", "value": "female"}
+      ],
+      "topic": [],
+      "excluded_songs": []
+    }
+  },
+  {
+    "id": "1hs8gob",
+    "title": "I cant find a song that I tought it was from Life is Strange",
+    "subreddit": "NameThatSong",
+    "selftext": "The only lyrics I remember are something like:  \nTo me it doesnt matter if you are empty on the weekend.  \nIf you are waiting for the summer to end and start again...\n\nIm dying, whenever I try googling this, I feel like Im crazy, as I cant find any results.\n\nThanks.",
+    "segments": {
+      "lyrics": [
+        {"text": "To me it doesnt matter if you are empty on the weekend."},
+        {"text": "If you are waiting for the summer to end and start again..."}
+      ],
+      "title": [],
+      "artist": [],
+      "genre": [],
+      "era": [],
+      "language": [],
+      "vocals": [],
+      "topic": [],
+      "excluded_songs": []
+    }
+  },
+  {
+    "id": "1hsg7nz",
+    "title": "Sounds kind of like Enya or The Cranberries",
+    "subreddit": "NameThatSong",
+    "selftext": "I think its from the 90's. It's a woman singing and all I know is the end where it goes \n\nLeh yo....leh yo...leh yo....don't ever let me go----------. Don't ever let me go. \n\nIt was on an unmarked mixed cd my older sister had. Been bothering me for years. ",
+    "segments": {
+      "lyrics": [
+        {"text": "Leh yo....leh yo...leh yo....don't ever let me go----------. Don't ever let me go."}
+      ],
+      "title": [],
+      "artist": [
+        {"text": "Enya", "relation": "similar"},
+        {"text": "The Cranberries", "relation": "similar"}
+      ],
+      "genre": [],
+      "era": [
+        {"text": "90's", "start": 1990, "end": 1999}
+      ],
+      "language": [],
+      "vocals": [
+        {"text": "a woman singing", "value": "female"}
+      ],
+      "topic": [],
+      "excluded_songs": []
+    }
+  },
+  {
+    "id": "1hrfvm3",
+    "title": "[TOMT] Indie Song Help!",
+    "subreddit": "tipofmytongue",
+    "selftext": "I have the rhythm in my head and it’s an indie song.\n\nLoosely, it goes something like, “Your mommy’s home, your dad’s alone”\nHelp.\n\nSee vocaroo.\n\nhttps://voca.ro/13XkiW0t2086",
+    "segments": {
+      "lyrics": [
+        {"text": "Your mommy’s home, your dad’s alone"}
+      ],
+      "title": [],
+      "artist": [],
+      "genre": [
+        {"text": "indie"}
+      ],
+      "era": [],
+      "language": [],
+      "vocals": [],
+      "topic": [],
+      "excluded_songs": []
+    }
+  },
+  {
+    "id": "1hr99xa",
+    "title": "[TOMT] 1970s soul-esque song (180-190 bpm maybe) repeating some word over and over again",
+    "subreddit": "tipofmytongue",
+    "selftext": "tbh, I don't know what word it is; it might be gibberish, but to me it sounds most like \"honeybun.\" I'm pretty sure it has 3 syllables. It might as well be \"animal\" or \"habitat,\" but to me, \"Honeybun\" sounds the most similar (could be a \"green needle\" or \"white dress\" situation; idk). As I said, in my head it sounds like 70s soul and maybe something by Ace Spectrum. If I'm correct, there are three notes leading up to the word like: \"bam-bam-bam, Honeybun!\" The notes should be going up, but I again could be wrong.\n\nVocaroo: [https://voca.ro/1nYhqQxt92Qy](https://voca.ro/1nYhqQxt92Qy)",
+    "segments": {
+      "lyrics": [
+        {"text": "Honeybun", "alternatives": ["animal", "habitat"]}
+      ],
+      "title": [],
+      "artist": [
+        {"text": "Ace Spectrum", "relation": "similar"}
+      ],
+      "genre": [
+        {"text": "soul"}
+      ],
+      "era": [
+        {"text": "1970s", "start": 1970, "end": 1979}
+      ],
+      "language": [],
+      "vocals": [],
+      "topic": [],
+      "excluded_songs": []
+    }
+  },
+  {
+    "id": "1j0rgrw",
+    "title": "Early 2000s pop song by a female artist with the words tick-tock in it (NOT KE$HA)",
+    "subreddit": "NameThatSong",
+    "selftext": "i remember listening to a particular CD in the car with my mom from time to time when i was a kid. there was this one song on it that i really liked, i always felt the vibe of it to be interesting and unique, but i don't know how to describe it. it felt kind of ethereal to me. it wasn't a beautiful song or anything, it's just ethereal is the only word that comes to mind\n\nanyway, the song had the words 'tick-tock' in it and the song had a clock/time theming to it. no, this is not about the ke$ha song, the song i'm searching for predates the ke$ha song which released when i was in middle school. i listened to this particular song in elementary school. i always thought that it was a madonna song (i vividly remember my mom telling me it was madonna), but when i searched for it, i couldn't find it anywhere??\n\nalso, even though i heard it in the early 2000s, it's very possible it's a 90s pop song. it's definitely not any sooner than the 90s though.\n\ni'm at a complete loss here. does anyone know what song i'm talking about?",
+    "segments": {
+      "lyrics": [
+        {"text": "tick-tock"}
+      ],
+      "title": [],
+      "artist": [
+        {"text": "madonna", "relation": "similar"}
+      ],
+      "genre": [
+        {"text": "pop"}
+      ],
+      "era": [
+        {"text": "Early 2000s", "start": 2000, "end": 2004},
+        {"text": "it's very possible it's a 90s pop song", "start": 1990, "end": 1999}
+      ],
+      "language": [],
+      "vocals": [
+        {"text": "female artist", "value": "female"}
+      ],
+      "topic": [
+        {"text": "the song had a clock/time theming to it"}
+      ],
+      "excluded_songs": [
+        {"text": "the ke$ha song"}
+      ]
+    }
+  },
+  {
+    "id": "1j0rhca",
+    "title": "Mystery song that I only remember parts of the music video of. Canadian band? Bears, canoes, cabins.",
+    "subreddit": "NameThatSong",
+    "selftext": "I've spent countless hours scouring the webs trying to find this dang song. \n\nThe ONLY lyrics I remember is something like \"I've got to get out of here\" or \"I've got to get out of this place.\"\n\nThe only time I've heard this song is from a music video. All male band (maybe 3? people?), wearing campy type cold weather clothing. Parts of the video is him/them rowing a canoe through like.. a city. There's also a man in a cabin, then a bear comes into the cabin... And I think they end up rocking out together??\n\nChatGPT fed me a bunch of lies and made up song titles. I can't find this music video anywhere... But I *must* have seen this on like... VH1? Maybe early 2000's? Late 90's?",
+    "segments": {
+      "lyrics": [
+        {"text": "I've got to get out of here", "alternatives": ["I've got to get out of this place"]}
+      ],
+      "title": [],
+      "artist": [
+        {"text": "Canadian band", "relation": "clue"}
+      ],
+      "genre": [],
+      "era": [
+        {"text": "early 2000's? Late 90's?", "start": 1995, "end": 2004}
+      ],
+      "language": [],
+      "vocals": [
+        {"text": "All male band", "value": "male"}
+      ],
+      "topic": [],
+      "excluded_songs": []
+    }
+  },
+  {
+    "id": "1joir74",
+    "title": "I need help finding a song from the 90s",
+    "subreddit": "NameThatSong",
+    "selftext": "It was a female singer and I remember hearing it on a sample disk from music land that also had Leah Androne's \"It's alright, It's OK\" but not her or that song.  I rember lyrics like \"I can roll myself into a big black hole\" and \" my friends say they'll be with me until the end of time,\" ...\" but I don't even know who the hell they are\".  \n\nGoogle is failing me.  Anyone know this song?",
+    "segments": {
+      "lyrics": [
+        {"text": "I can roll myself into a big black hole"},
+        {"text": "my friends say they'll be with me until the end of time"},
+        {"text": "but I don't even know who the hell they are"}
+      ],
+      "title": [],
+      "artist": [
+        {"text": "Leah Androne", "relation": "not"}
+      ],
+      "genre": [],
+      "era": [
+        {"text": "from the 90s", "start": 1990, "end": 1999}
+      ],
+      "language": [],
+      "vocals": [
+        {"text": "female singer", "value": "female"}
+      ],
+      "topic": [],
+      "excluded_songs": [
+        {"text": "It's alright, It's OK"}
+      ]
+    }
+  },
+  {
+    "id": "1joy7xy",
+    "title": "80s or early 90s pop song",
+    "subreddit": "NameThatSong",
+    "selftext": "Hello all. Hopefully you guys can help figure this mystery out. I've heard this song a few times in my life though not very many. It sounds very 80s early 90s definitely not mid 90s or later. The main vocalist is male he has a light voice high pitched. The chorus features a female singer. Style wise it reminds me somewhat of King of Wishful Thinking by Go West or Steve Winwood Higher Love. I heard it in a bank yesterday and tried to make out the lyrics but only got bits and pieces\n\nThe chorus is definitely either \"i cant forget you (more words can't remember but not many more words)\" or i thought moreso it was \"i cant forgive you\" \n\nDifferent bits i heard were \"take a page out of my (book? Maybe? Couldn't get the next word clearly)\"\n\nAnd I heard the words \"evidence\" \"justification\" \"i cant\" \"obsession\"\n\nI have come here before and was very grateful to have had someone know the previous song I was going nuts over and in that case I had way less then I do in this situation so I'm really hoping someone knows what I'm talking about lol! Thanks for your time everyone",
+    "segments": {
+      "lyrics": [
+        {"text": "i cant forget you", "alternatives": ["i cant forgive you"]},
+        {"text": "take a page out of my"},
+        {"text": "evidence"},
+        {"text": "justification"},
+        {"text": "obsession"}
+      ],
+      "title": [],
+      "artist": [
+        {"text": "Go West", "relation": "similar"},
+        {"text": "Steve Winwood", "relation": "similar"}
+      ],
+      "genre": [
+        {"text": "pop"}
+      ],
+      "era": [
+        {"text": "80s or early 90s", "start": 1980, "end": 1994}
+      ],
+      "language": [],
+      "vocals": [
+        {"text": "The main vocalist is male", "value": "male"},
+        {"text": "The chorus features a female singer", "value": "female"}
+      ],
+      "topic": [],
+      "excluded_songs": []
+    }
+  },
+  {
+    "id": "1jomeip",
+    "title": "beautiful indie / country song about alabama pines from this video",
+    "subreddit": "NameThatSong",
+    "selftext": "Song begins -24.32….lyrics are “four feet on the stripes in the Alabama highway…out there in the open, just a wishin and a hopin, i could smell the pines then i…you in the doorway took the…next to mine”",
+    "segments": {
+      "lyrics": [
+        {"text": "four feet on the stripes in the Alabama highway…out there in the open, just a wishin and a hopin, i could smell the pines then i…you in the doorway took the…next to mine"}
+      ],
+      "title": [],
+      "artist": [],
+      "genre": [
+        {"text": "indie"},
+        {"text": "country"}
+      ],
+      "era": [],
+      "language": [],
+      "vocals": [],
+      "topic": [
+        {"text": "about alabama pines"}
+      ],
       "excluded_songs": []
     }
   }
