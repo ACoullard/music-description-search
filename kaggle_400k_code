@@ -1,7 +1,9 @@
 import csv, heapq, re
+from pathlib import Path
 csv.field_size_limit(50_000_000)
 
-PATH = "/kaggle/input/datasets/carlosgdcj/genius-song-lyrics-with-language-information/song_lyrics.csv"
+# The mount point differs between notebooks and pushed scripts
+PATH = next(Path("/kaggle/input").rglob("song_lyrics.csv"))
 OUT = "/kaggle/working/corpus_400k.csv"
 N = 400_000
 HEADER_RE = re.compile(r"\[[^\]]*\]")
