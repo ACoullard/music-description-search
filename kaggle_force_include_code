@@ -1,0 +1,22 @@
+import csv, re
+csv.field_size_limit(50_000_000)
+
+PATH = "/kaggle/input/datasets/carlosgdcj/genius-song-lyrics-with-language-information/song_lyrics.csv"
+OUT = "/kaggle/working/force_include.csv"
+HEADER_RE = re.compile(r"\[[^\]]*\]")
+FORCE_IDS = {"999703", "1375208", "1499718", "1854240", "5935828"}
+
+# Same columns and header stripping as the corpus build, for just FORCE_IDS
+keep = ["id", "title", "artist", "year", "tag", "views", "lyrics"]
+with open(PATH, newline="", encoding="utf-8") as f, open(OUT, "w", newline="", encoding="utf-8") as g:
+    r = csv.reader(f); h = next(r)
+    idx = [h.index(c) for c in keep]; I = h.index("id")
+    w = csv.writer(g); w.writerow(keep); found = set()
+    for row in r:
+        if row[I] in FORCE_IDS:
+            out = [row[i] for i in idx]
+            out[-1] = HEADER_RE.sub(" ", out[-1])
+            w.writerow(out); found.add(row[I])
+            if found == FORCE_IDS:
+                break
+print(f"wrote {len(found)} songs -> {OUT}; missing: {FORCE_IDS - found or 'none'}")

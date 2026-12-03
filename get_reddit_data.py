@@ -51,7 +51,9 @@ OUT = Path("tot_data")
 RAW = OUT / "raw"
 
 REMOVED = ("[removed]", "[deleted]")
-BOT_AUTHORS = {"AutoModerator", "TipOfTheirTongue", "FloodgatesBot", "RecognizeSong"}
+# r/tipofmytongue's point bot; TipOfMyCircuitBoard is its pre-2022 predecessor.
+TOT_BOTS = {"TipOfTheirTongue", "TipOfMyCircuitBoard"}
+BOT_AUTHORS = {"AutoModerator", "FloodgatesBot", "RecognizeSong"} | TOT_BOTS
 BOT_SIGNATURE = "I am a bot"
 
 # Title tags like [TOMT][SONG][1990s]; tags containing digits are dates.
@@ -63,16 +65,17 @@ SONG_WORDS = re.compile(r"\b(?:songs?|music|lyrics?|jingle|tune|melody)\b", re.I
 # because phrases like "I hope this gets solved" make it unreliable.
 SOLVE_SIGNALS = [
     # reply to the solving comment
-    ("bot_point", {"TipOfTheirTongue"}, re.compile(r"^Congratulations\b")),
+    ("bot_point", TOT_BOTS, re.compile(r"^Congratulations\b")),
     # top-level; links the solving comment's id
-    ("bot_summary", {"TipOfTheirTongue"},
-     re.compile(r"^\[Solving comment\b.*?/comments/\w+/[^/\s]*/(\w+)/?\)")),
+    ("bot_summary", TOT_BOTS,
+     re.compile(r"^\[(?:Solving comment|Click here for a link to the answer)\b"
+                r".*?/comments/\w+/[^/\s]*/(\w+)/?\)")),
     # reply to OP's "Solved!" when OP solved it themselves
-    ("bot_self_solved", {"TipOfTheirTongue", "AutoModerator"},
-     re.compile(r"^Unable to award a point\b")),
+    ("bot_self_solved", TOT_BOTS | {"AutoModerator"},
+     re.compile(r"^(?:Unable to award a point|You cannot award a point to yourself)\b")),
     # reply to OP's confirmation
     ("automod_answered", {"AutoModerator"},
-     re.compile(r'^I automatically flaired your post as "Answered!"')),
+     re.compile(r'^I(?:\'ve)? automatically flaired your post as "Answered!"')),
     # top-level; OP edited the post to say it was solved
     ("automod_edited", {"AutoModerator"},
      re.compile(r"^I detected that you edited your post because you've found your answer")),

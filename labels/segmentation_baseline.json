@@ -32,37 +32,6 @@
     }
   },
   {
-    "id": "1hqstu9",
-    "title": "[TOMT][Song][>2016] A song about the new year by a European band",
-    "subreddit": "tipofmytongue",
-    "selftext": "I remember hearing that the band formed as a joke to perform at an office party, but then they later became a fairly popular band in their country.  The band has a male singer.  I think I remember one of the words (or maybe the only word) in the name of the band meant \"duck\".  The band might be Croatian, but I can't remember.  I don't know how old the original song is, but I 'm pretty sure it was re-recorded as a duet with a female singer and that version was released around the end of 2015.\n\nThanks in advance to anyone who tries to find this for me and I apologize if any of the details I'm remembering are incorrect.",
-    "segments": {
-      "lyrics": [],
-      "title": [],
-      "artist": [
-        {"text": "one of the words (or maybe the only word) in the name of the band meant \"duck\"", "relation": "clue"},
-        {"text": "the band formed as a joke to perform at an office party", "relation": "clue"},
-        {"text": "The band might be Croatian", "relation": "clue"}
-      ],
-      "genre": [],
-      "era": [
-        {"text": ">2016", "start": 2016, "end": null},
-        {"text": "released around the end of 2015", "start": 2015, "end": 2015}
-      ],
-      "language": [
-        {"text": "The band might be Croatian", "value": "Croatian"}
-      ],
-      "vocals": [
-        {"text": "The band has a male singer", "value": "male"},
-        {"text": "a duet with a female singer", "value": "female"}
-      ],
-      "topic": [
-        {"text": "A song about the new year"}
-      ],
-      "excluded_songs": []
-    }
-  },
-  {
     "id": "1hqrxvo",
     "title": "[TOMT] Song with a phrase something like \"Once upon a dream\" in it, but I feel like it was from a 1980s movie.",
     "subreddit": "tipofmytongue",
@@ -180,91 +149,6 @@
         }
       ],
       "topic": [],
-      "excluded_songs": []
-    }
-  },
-  {
-    "id": "1itln51",
-    "title": "'break in the back of my heart'",
-    "subreddit": "NameThatSong",
-    "selftext": "Looking for a song on YouTube, rock song. All that I can remember is in the chorus it picks up and it says moving in the way you do I just want to be with you but I can't afford another break in the back of my heart. \n\nI don't think it was a big artist, or maybe just not popular in the US?",
-    "segments": {
-      "lyrics": [
-        {
-          "text": "moving in the way you do I just want to be with you but I can't afford another break in the back of my heart"
-        }
-      ],
-      "title": [],
-      "artist": [
-        {
-          "text": "I don't think it was a big artist",
-          "relation": "clue"
-        },
-        {
-          "text": "not popular in the US",
-          "relation": "clue"
-        }
-      ],
-      "genre": [
-        {
-          "text": "rock"
-        }
-      ],
-      "era": [],
-      "language": [],
-      "vocals": [],
-      "topic": [],
-      "excluded_songs": []
-    }
-  },
-  {
-    "id": "1hqvo2h",
-    "title": "[TOMT][SONG] \"You ___ , You ___. You are SUCH a _____.\"  (Female vocals) Dick? Prick? Bitch? ",
-    "subreddit": "tipofmytongue",
-    "selftext": "This song has been in my head for the past couple years and I can't find it to save my life.   \nI can't remember if they sing \"Prick\" \"Dick\" or \"Bitch\"  - but the best I can recall is...   \n  \nfemale singer and possibly an acoustic track?   \n A slower song, maybe around 75 BPM.   \nIf I had to guess early 2000s, late 90s. ",
-    "segments": {
-      "lyrics": [
-        {"text": "You ___ , You ___. You are SUCH a _____."}
-      ],
-      "title": [],
-      "artist": [],
-      "genre": [],
-      "era": [
-        {"text": "early 2000s, late 90s", "start": 1995, "end": 2004}
-      ],
-      "language": [],
-      "vocals": [
-        {"text": "Female vocals", "value": "female"}
-      ],
-      "topic": [],
-      "excluded_songs": []
-    }
-  },
-  {
-    "id": "1hqvsmc",
-    "title": "[TOMT][SONG] A metal song about Judas",
-    "subreddit": "tipofmytongue",
-    "selftext": "Okay, sorry for how vague it will be but I remember listening to a song, by a metal band, about Judas, probably released in the 2010’s or late 2000’s…\n\nthe lyrics contained something like \"I will never blind the truth\" and the chorus went like \"Judas crown/fall(?), Iscariot!\"\n\nFor a moment I thought it was by the band \"Lion’s share\" but I couldn’t find the specific song…",
-    "segments": {
-      "lyrics": [
-        {"text": "I will never blind the truth"},
-        {"text": "Judas crown/fall(?), Iscariot!"}
-      ],
-      "title": [],
-      "artist": [
-        {"text": "Lion’s share", "relation": "similar"}
-      ],
-      "genre": [
-        {"text": "metal"}
-      ],
-      "era": [
-        {"text": "2010’s or late 2000’s", "start": 2005, "end": 2019}
-      ],
-      "language": [],
-      "vocals": [],
-      "topic": [
-        {"text": "about Judas"}
-      ],
       "excluded_songs": []
     }
   },
@@ -433,51 +317,6 @@
     }
   },
   {
-    "id": "1hr9yb5",
-    "title": "[TOMT] I need help finding this song I listened to through June and July",
-    "subreddit": "tipofmytongue",
-    "selftext": "Please help me find this song the only lyrics I only remember are \"broken note like karaoke at the bar last night\" and the cover was teal with some kind of heart in a black background with a VHS affect I cannot find the name for it. ",
-    "segments": {
-      "lyrics": [
-        {"text": "broken note like karaoke at the bar last night"}
-      ],
-      "title": [],
-      "artist": [],
-      "genre": [],
-      "era": [],
-      "language": [],
-      "vocals": [],
-      "topic": [],
-      "excluded_songs": []
-    }
-  },
-  {
-    "id": "1hrba02",
-    "title": "[TOMT][Song] ‘Stay’ hard pop song, this should be easy",
-    "subreddit": "tipofmytongue",
-    "selftext": "I’m drawing a blank. It’s a pop song from the last few years I think, could be very recent. Guy singing. The chorus is the music building up to a hard ‘dum’ and the singer sings ‘Staaaaay’ for a long moment, or maybe some other word starting with an s. Then the next line of singing is a lot faster, something like ‘I need you I want you’. Then again. ",
-    "segments": {
-      "lyrics": [
-        {"text": "Staaaaay"},
-        {"text": "I need you I want you"}
-      ],
-      "title": [],
-      "artist": [],
-      "genre": [
-        {"text": "pop"}
-      ],
-      "era": [
-        {"text": "from the last few years I think, could be very recent", "start": 2020, "end": 2025}
-      ],
-      "language": [],
-      "vocals": [
-        {"text": "Guy singing", "value": "male"}
-      ],
-      "topic": [],
-      "excluded_songs": []
-    }
-  },
-  {
     "id": "1hrc6o9",
     "title": "[TOMT] emo/pop-punk song sang by a female. 2000-2010?",
     "subreddit": "tipofmytongue",
@@ -502,66 +341,6 @@
       "vocals": [
         {"text": "sang by a female", "value": "female"}
       ],
-      "topic": [],
-      "excluded_songs": []
-    }
-  },
-  {
-    "id": "1hrfuw4",
-    "title": "[TOMT][SONG] “And I miss you when you’re…”",
-    "subreddit": "tipofmytongue",
-    "selftext": "It was a pop song I heard the other day and the chorus/refrain starts like “And I miss you when you’re near” or “And I miss you everywhere” or possibly “Cause I miss you when you…” or some variation.\n\nThe artist is a solo female and the music is upbeat and bouncy not sad or melancholy. The tone is more affectionate or longing. Her voice is relaxed and chill a little nasally and not too emotional.\n\nIf it helps I think it’s in iambic tetrameter(?), so stressed on every other syllable. So like “and I’LL miss YOU eveRYwhere”\n\nIt sounds like it would have came out the last few years. It wouldn’t be out of place on a tiktok video.\n\nNOT rap, country, EDM, R&B, instrumental, or ballad.\nNOT Cranberries, Gracie Abrams, Sade, Taylor Swift\n\nVOCAROO: https://voca.ro/1g696AqYNHDb",
-    "segments": {
-      "lyrics": [
-        {"text": "And I miss you when you’re near", "alternatives": ["And I miss you everywhere", "Cause I miss you when you…"]}
-      ],
-      "title": [],
-      "artist": [
-        {"text": "Cranberries", "relation": "not"},
-        {"text": "Gracie Abrams", "relation": "not"},
-        {"text": "Sade", "relation": "not"},
-        {"text": "Taylor Swift", "relation": "not"}
-      ],
-      "genre": [
-        {"text": "pop"},
-        {"text": "rap", "negated": true},
-        {"text": "country", "negated": true},
-        {"text": "EDM", "negated": true},
-        {"text": "R&B", "negated": true},
-        {"text": "ballad", "negated": true}
-      ],
-      "era": [
-        {"text": "came out the last few years", "start": 2020, "end": 2025}
-      ],
-      "language": [],
-      "vocals": [
-        {"text": "solo female", "value": "female"}
-      ],
-      "topic": [],
-      "excluded_songs": []
-    }
-  },
-  {
-    "id": "1hrgfx3",
-    "title": "Help me identify a song with the lyrics “I remember”",
-    "subreddit": "NameThatSong",
-    "selftext": "Help me \n\nMy girlfriend has this song stuck in her head and she’s dying to know what it is but all she knows is “Iiiiiiii remembeeeer”.\n\nHer description is that it sounds like a new popular song, the same kind of energy as an MGMT song. It’s not too fast like hard techno but it’s definitely not slow.\n\nI have searched all through Spotify, I’ve tried the Google chrome assistant and SoundHound and keep coming up short.\n\nShe works at a shopping centre and says she hears the song every morning on the system before all the shops open, so I would assume it is a new popular song. \n\nPlease help me 😭😭😭",
-    "segments": {
-      "lyrics": [
-        {"text": "Iiiiiiii remembeeeer", "alternatives": ["I remember"]}
-      ],
-      "title": [],
-      "artist": [
-        {"text": "MGMT", "relation": "similar"}
-      ],
-      "genre": [
-        {"text": "hard techno", "negated": true}
-      ],
-      "era": [
-        {"text": "a new popular song", "start": 2020, "end": 2025}
-      ],
-      "language": [],
-      "vocals": [],
       "topic": [],
       "excluded_songs": []
     }
@@ -869,25 +648,231 @@
     }
   },
   {
-    "id": "1jomeip",
-    "title": "beautiful indie / country song about alabama pines from this video",
+    "id": "ko5d7z",
+    "title": "Disco song that goes “its alright, its alright” on the chorus (it’s not “Lets Groove”)",
     "subreddit": "NameThatSong",
-    "selftext": "Song begins -24.32….lyrics are “four feet on the stripes in the Alabama highway…out there in the open, just a wishin and a hopin, i could smell the pines then i…you in the doorway took the…next to mine”",
+    "selftext": "I think its an older song, its upbeat and the genre is disco the chorus goes nananana but its alriiight its alriiight its alright (3 times!) and i think I THINK (pls i’m not trying to be stereotypical) its sung by a black male disco singer, im not sure, the guy has a very soulful deep voice.Please note its not “Let’s groove by Earth Wind & fire” this song is in a much lower pitch. Its upbeat too.",
     "segments": {
       "lyrics": [
-        {"text": "four feet on the stripes in the Alabama highway…out there in the open, just a wishin and a hopin, i could smell the pines then i…you in the doorway took the…next to mine"}
+        {"text": "nananana but its alriiight its alriiight its alright", "alternatives": ["its alright, its alright"]}
+      ],
+      "title": [],
+      "artist": [
+        {"text": "sung by a black male disco singer", "relation": "clue"}
+      ],
+      "genre": [
+        {"text": "disco"}
+      ],
+      "era": [],
+      "language": [],
+      "vocals": [
+        {"text": "the guy has a very soulful deep voice", "value": "male"}
+      ],
+      "topic": [],
+      "excluded_songs": [
+        {"text": "Let’s groove by Earth Wind & fire"}
+      ]
+    }
+  },
+  {
+    "id": "koeig8",
+    "title": "[TOMT][SONG] Song with phrase \"Or something/nothing in particular\"",
+    "subreddit": "tipofmytongue",
+    "selftext": "I'm looking for a song I heard on the radio a while back. All I remember was the line \"or something/nothing in particular\" but the 'in particular' part was spoken faster than the 'or something/nothing' part. It sounded sort of old, maybe 80s or early 90s not sure\n\nI am not sure whether it was 'or something'/'nothing'\n\nI am not exactly sure it was a woman's voice singing, but I would inclined to believe it was",
+    "segments": {
+      "lyrics": [
+        {"text": "or something/nothing in particular"}
+      ],
+      "title": [],
+      "artist": [],
+      "genre": [],
+      "era": [
+        {"text": "maybe 80s or early 90s", "start": 1980, "end": 1994}
+      ],
+      "language": [],
+      "vocals": [
+        {"text": "a woman's voice singing", "value": "female"}
+      ],
+      "topic": [],
+      "excluded_songs": []
+    }
+  },
+  {
+    "id": "kr9zx1",
+    "title": "“His girlfriend got a girlfriend” - this song has been stuck in my head, any idea on the song name/artist ?",
+    "subreddit": "NameThatSong",
+    "selftext": "Sorry I only remember that one line, someone I use to work with played it all the time around 5 years back. \n\nI know it’s not rap and it’s about a guy in 3rd person and bad things keep happening to this guy.",
+    "segments": {
+      "lyrics": [
+        {"text": "His girlfriend got a girlfriend"}
       ],
       "title": [],
       "artist": [],
       "genre": [
-        {"text": "indie"},
-        {"text": "country"}
+        {"text": "rap", "negated": true}
+      ],
+      "era": [
+        {"text": "around 5 years back", "start": null, "end": 2016}
+      ],
+      "language": [],
+      "vocals": [],
+      "topic": [
+        {"text": "it’s about a guy in 3rd person and bad things keep happening to this guy"}
+      ],
+      "excluded_songs": []
+    }
+  },
+  {
+    "id": "kokgfx",
+    "title": "[TOMT] [Song] A rap song about drowning as a metaphor, the chorus being, “I can’t can’t can’t can’t can’t breathe. Drown.”",
+    "subreddit": "tipofmytongue",
+    "selftext": "Here’s what I can remember:\nI can’t can’t can’t can’t can’t breathe\n(Deep voice) *Drown.\nI can’t can’t can’t can’t can’t breathe \n*Drown.\nI can’t can’t can’t can’t can’t breathe \n*Drown.\n\nThe second part of the chorus had a lyric that said something like, “They hold me underwater longer” \nI have tried looking the lyrics up on google but I haven’t found the song that way, so it could be a smaller unknown rapper, I have no idea.",
+    "segments": {
+      "lyrics": [
+        {"text": "I can’t can’t can’t can’t can’t breathe. Drown."},
+        {"text": "They hold me underwater longer"}
+      ],
+      "title": [],
+      "artist": [
+        {"text": "it could be a smaller unknown rapper", "relation": "clue"}
+      ],
+      "genre": [
+        {"text": "rap"}
       ],
       "era": [],
       "language": [],
       "vocals": [],
       "topic": [
-        {"text": "about alabama pines"}
+        {"text": "drowning as a metaphor"}
+      ],
+      "excluded_songs": []
+    }
+  },
+  {
+    "id": "kor25b",
+    "title": "[TOMT] [SONG] Song revolving around an iphone from late 2000’s",
+    "subreddit": "tipofmytongue",
+    "selftext": "All I can remember about this song is it was probably made from 2009-2011, and it had the lyrics “I waited in line, that’s how I got mine. You wish that you were me, you’ve got a Blackberry” and the hook was “everybody look at me i-p-h-o-ne.”",
+    "segments": {
+      "lyrics": [
+        {"text": "I waited in line, that’s how I got mine. You wish that you were me, you’ve got a Blackberry"},
+        {"text": "everybody look at me i-p-h-o-ne"}
+      ],
+      "title": [],
+      "artist": [],
+      "genre": [],
+      "era": [
+        {"text": "late 2000’s", "start": 2006, "end": 2009},
+        {"text": "probably made from 2009-2011", "start": 2009, "end": 2011}
+      ],
+      "language": [],
+      "vocals": [],
+      "topic": [
+        {"text": "Song revolving around an iphone"}
+      ],
+      "excluded_songs": []
+    }
+  },
+  {
+    "id": "kodb36",
+    "title": "[TOMT][SONG] Upbeat sad song from at least around 2010-2014 may be older though",
+    "subreddit": "tipofmytongue",
+    "selftext": "The only things I remember about this song is a couple bits of lyrics. I remember a part where the singer says “how sad it is to outlive your own kid” and the end of the song they’re singing “this is my stop this is my stop” it’s a really sad song but played and sung super upbeat.",
+    "segments": {
+      "lyrics": [
+        {"text": "how sad it is to outlive your own kid"},
+        {"text": "this is my stop this is my stop"}
+      ],
+      "title": [],
+      "artist": [],
+      "genre": [],
+      "era": [
+        {"text": "from at least around 2010-2014 may be older though", "start": null, "end": 2014}
+      ],
+      "language": [],
+      "vocals": [],
+      "topic": [],
+      "excluded_songs": []
+    }
+  },
+  {
+    "id": "koq6iu",
+    "title": "Old Sorta Emo ish song??",
+    "subreddit": "NameThatSong",
+    "selftext": "I have been trying to figure this song out for days and I know emo ish is an awful example for a genre but the best way I can describe it is “more upbeat emo music that probably only teen girls listened to” lol. It’s kinda the same genre as The Rocket Summer or Boys Like Girls if that helps. \n\nIt’s something about...he took a picture of the night. And the general theme is just loving each other for the night and that night only. He talks about driving at some point. \n\nI’m sorry this is horrific. I couldn’t even tell you the tone I’ve tried so damn hard to find this song. \n\nPls don’t hate me for this lol I am trying 🥵\n\nEdit: OK IM REMEMBERING MORE I think a big lyrics was “can we pretend just for tonight” but I can’t fuckin find the thing anywhere still",
+    "segments": {
+      "lyrics": [
+        {"text": "can we pretend just for tonight"},
+        {"text": "he took a picture of the night"}
+      ],
+      "title": [],
+      "artist": [
+        {"text": "The Rocket Summer", "relation": "similar"},
+        {"text": "Boys Like Girls", "relation": "similar"}
+      ],
+      "genre": [
+        {"text": "emo ish"}
+      ],
+      "era": [],
+      "language": [],
+      "vocals": [],
+      "topic": [
+        {"text": "the general theme is just loving each other for the night and that night only"},
+        {"text": "He talks about driving at some point"}
+      ],
+      "excluded_songs": []
+    }
+  },
+  {
+    "id": "kowoau",
+    "title": "[TOMT][SONG] Looking for a song I only know a line from",
+    "subreddit": "tipofmytongue",
+    "selftext": "Looking for a song I know a line from however the song is NOT 'Don't wanna talk about it' by Rod Stewart. The song is possibly very recent but almost definitely post 2000 and possibly a pop song sung by a female iirc. The only lyrics I know are:'Don't wanna talk about it'.I don't know why but I think it may be about a breakup but I'm not sure??  ",
+    "segments": {
+      "lyrics": [
+        {"text": "Don't wanna talk about it"}
+      ],
+      "title": [],
+      "artist": [],
+      "genre": [
+        {"text": "pop"}
+      ],
+      "era": [
+        {"text": "possibly very recent", "start": 2016, "end": 2021},
+        {"text": "almost definitely post 2000", "start": 2000, "end": null}
+      ],
+      "language": [],
+      "vocals": [
+        {"text": "sung by a female", "value": "female"}
+      ],
+      "topic": [
+        {"text": "it may be about a breakup"}
+      ],
+      "excluded_songs": [
+        {"text": "'Don't wanna talk about it' by Rod Stewart"}
+      ]
+    }
+  },
+  {
+    "id": "krn60j",
+    "title": "older rap song about a guy catching his college gf cheating, upbeat catchy chorus",
+    "subreddit": "NameThatSong",
+    "selftext": "The tough part here is that I can't really remember any of the lyrics but I do remember the chorus being really catchy so maybe it includes a sample. The song is about catching a cheating gf. I remember it starts with a guy who's gf is away at college and he decides to surprise her but catches her with another guy. I think the song was popular late 90s to mid 2000s range",
+    "segments": {
+      "lyrics": [],
+      "title": [],
+      "artist": [],
+      "genre": [
+        {"text": "rap"}
+      ],
+      "era": [
+        {"text": "popular late 90s to mid 2000s range", "start": 1997, "end": 2006}
+      ],
+      "language": [],
+      "vocals": [],
+      "topic": [
+        {"text": "song about a guy catching his college gf cheating"},
+        {"text": "it starts with a guy who's gf is away at college and he decides to surprise her but catches her with another guy"}
       ],
       "excluded_songs": []
     }

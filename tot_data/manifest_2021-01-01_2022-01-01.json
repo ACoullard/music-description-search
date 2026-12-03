@@ -1,0 +1,45 @@
+{
+  "config": {
+    "subreddits": [
+      "tipofmytongue",
+      "NameThatSong"
+    ],
+    "after": "2021-01-01",
+    "before": "2022-01-01",
+    "post_fields": "id,author,subreddit,title,selftext,created_utc,link_flair_text,num_comments,url",
+    "page_size": 100,
+    "sleep_s": 1.0,
+    "max_retries": 5,
+    "require_selftext": true,
+    "exclude_flairs": [
+      "Help Identify A Genre",
+      "Help Locate An Already Identified Song/Album/Artist"
+    ],
+    "edit_answer_window_s": 3600
+  },
+  "source": "https://arctic-shift.photon-reddit.com/api",
+  "run_utc": "2026-11-30T04:55:14.612745+00:00",
+  "counts": {
+    "tipofmytongue": {
+      "posts": 1200,
+      "candidates": 179,
+      "with_answer": 77,
+      "signals": {
+        "bot_point": 71,
+        "self_solved": 5,
+        "bot_self_solved": 6
+      }
+    },
+    "NameThatSong": {
+      "posts": 1200,
+      "candidates": 357,
+      "with_answer": 57,
+      "signals": {
+        "automod_answered": 56,
+        "self_solved": 15,
+        "automod_edited": 1
+      }
+    }
+  },
+  "note": "raw/ holds cached API responses; re-runs reuse them."
+}
