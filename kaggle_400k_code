@@ -20,15 +20,30 @@ FORCE_IDS = {
     "5935828",  # This Is My Ringtone (2020 version) - Parry Gripp
 }
 
+# Pages that aren't songs: the "misc" tag (poems, books, scripts, Genius meta pages), Genius's
+# translation/romanization accounts, and editorial accounts (reviews, lists, quizzes).
+NON_SONG_TAGS = {"misc"}
+NON_SONG_ARTISTS = {
+    "Genius", "Genius Editors", "Genius Users", "Rap Genius", "Rap Genius Users", "Country Genius",
+    "Outside the Lines With Rap Genius", "Quiz Genius", "Rap Critic", "Polskie tumaczenia Genius",
+}
+TRANSLATION_ACCOUNT_RE = re.compile(r"^Genius\b.*\b(Translations|Traduc|Tradu|Romanizations)")
+
+
+def is_song(tag, artist):
+    return not (tag in NON_SONG_TAGS or artist in NON_SONG_ARTISTS or TRANSLATION_ACCOUNT_RE.match(artist))
+
+
 # Pass 1: track the most-viewed English songs (only id + views kept in memory), leaving room for FORCE_IDS
 heap, cap = [], N - len(FORCE_IDS)
 with open(PATH, newline="", encoding="utf-8") as f:
     r = csv.reader(f); h = next(r)
     I, V, L = h.index("id"), h.index("views"), h.index("language")
+    T, A = h.index("tag"), h.index("artist")
     for n, row in enumerate(r):
         if n % 500_000 == 0:
             print(f"pass 1: {n:,} rows", flush=True)
-        if row[L] != "en" or row[I] in FORCE_IDS:
+        if row[L] != "en" or row[I] in FORCE_IDS or not is_song(row[T], row[A]):
             continue
         item = (int(row[V] or 0), row[I])
         if len(heap) < cap:

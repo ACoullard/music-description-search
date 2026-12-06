@@ -18,7 +18,8 @@ Run every script with `uv run <script>.py`.
 
 The corpus is the 400k most-viewed English songs from the Kaggle dataset
 `carlosgdcj/genius-song-lyrics-with-language-information`, plus every query answer
-(`FORCE_IDS` in `kaggle_400k_code`), with `[Chorus]`-style headers stripped.
+(`FORCE_IDS` in `kaggle_400k_code`), with `[Chorus]`-style headers stripped. Non-song pages are
+excluded: the `misc` tag and Genius's translation and editorial accounts.
 
 | Command | Effect |
 |---|---|
