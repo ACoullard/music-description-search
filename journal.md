@@ -1,0 +1,247 @@
+# Development journal
+
+A running log of how the project was built: what was done, the decisions made and why, and the problems
+hit along the way. Newest entries at the bottom.
+
+## Nov 11 — Collecting solved posts from Reddit
+
+- `get_reddit_data.py` pulls posts and comment trees from r/tipofmytongue and r/NameThatSong through the
+  Arctic Shift API (no Reddit account or key needed). Default window: 2025-01-01 to 2025-05-01.
+- **Flair can't tell us which posts are solved.** Arctic Shift records flair about 20 s after posting
+  and never updates it, so r/tipofmytongue posts all read "Pending"/"Open". r/NameThatSong's flair is a
+  genre, not a status. The original flair-based filter found 0 solved posts in a sample where 23 of
+  100 threads were actually solved.
+- **Solved status is read from comments instead**, in priority order:
+  1. the subreddit bot's "Congratulations… point" reply;
+  2. its "[Solving comment](…)" summary;
+  3. "Unable to award a point" (the poster solved it themselves);
+  4. AutoModerator's "flaired your post as Answered!";
+  5. AutoModerator's "edited your post because you've found your answer" (the answer is the poster's
+     comment nearest in time, within 1 hour);
+  6. a narrow fallback where the poster says "Answered!".
+- **Data problems found:**
+  - about 38% of r/tipofmytongue posts are `[removed]`;
+  - about 28% of r/NameThatSong posts have no text (video-only posts);
+  - comment counts are stale and post edits aren't archived;
+  - the script crashed on Windows' default text encoding, so all file I/O is now UTF-8.
+- **Filters:** require post text; drop r/NameThatSong's "Help Identify A Genre" and "Help Locate An
+  Already Identified Song" flairs.
+- **Extractor accuracy, checked by hand on 11 threads:** 9/11 precision and recall at first. The
+  poster-text fallback misread "I hope this gets solved"; dropping it gave 10/11. The remaining miss
+  (1hqsn5b) has its answer weeks later in an unrelated comment chain, and was fixed by hand.
+
+## Nov 11–13 — Clue segmentation schema
+
+- The plan was to have a cheap LLM split each post into clue fields, with lyrics as the priority.
+  First, 3 posts were segmented by hand to settle the format.
+- **Schema** (`labels/segmentation_schema.json`):
+  - Every clue is an exact substring of the post, so labels can be checked mechanically.
+  - Fields: lyrics (with alternatives), title, artist (`similar` / `clue` / `not`), genre (optionally
+    negated), era (start/end years), language, vocals, topic, excluded songs.
+- **Design changes during review:**
+  - No certainty flag on lyrics; all lyrics are treated as possibly misheard.
+  - Artist "guess" merged into "similar".
+  - A `title` field added.
+- **The LLM segmenter was never built.** Hand segmentation is the input for every system, which
+  matches the pitch's plan to receive queries "pre-segmented".
+
+## Nov 13 — Blind sample ranking
+
+- A model given only the segmented clues (no post text, no answer) guessed a top 5 for 10 queries,
+  graded 0–3.
+- **It found 2 of 10 answers, both from non-lyric clues.** It missed every lyric query, even though
+  the remembered lyric is really in the song (Cruel Summer, Your Wildest Dreams, Heavy). This is the
+  motivation for phonetic matching.
+
+## Nov 27–28 — Selecting the test queries
+
+- Pulling 600 posts per subreddit gave 83 solved candidates (saved as
+  `tot_data/candidates_all83.jsonl`).
+- **Excluded:** humming or audio-only queries, melody-only descriptions, non-songs (game and film
+  music), non-English songs, and threads that weren't really solved.
+- **Selected for variety** in clue type (accurate lyrics, misheard lyrics, no lyrics), era (1960s to
+  2020s) and genre.
+- **Extractor bugs found and fixed:** self-solved posts misread (1hqzgaq, 1hrv8pn, 1hsb122); a
+  "still searching" thread (1hrimsu); a song-recognition bot's reply (1hs2q7n).
+- **Too few lyric queries.** 12 of 37 records had no lyrics. Strong lyric posts are rare, about 2 per
+  100 posts per subreddit, so extra posts were pulled from March and April 2025 (adding `--after` /
+  `--before` flags). 7 no-lyric queries were replaced with lyric ones.
+- Instrumental answers were dropped (Sarabande; the Black and Yellow instrumental).
+- **Result:** 35 queries (`tot_data/queries_35.jsonl`), each hand-segmented
+  (`labels/segmentation_baseline.json`). The 35 cover both the B tier's 25 and the A− tier's 35.
+- **Segmentation rule from review:** the artist field must not stand in for other clues (e.g. "sounds
+  like a Fallout song" is not an artist clue).
+
+## Nov 28 — LLM ranking harness
+
+- `llm_rank.py` sends each query's segmented clues (never the post text or the answer) to an OpenAI
+  model and gets back a top 10 through strict structured output. The prompt lives in
+  `prompts/llm_rank.md` so it can be edited without touching code.
+- **Covers and remixes are allowed** as separate suggestions; the first prompt banned them.
+- **Each suggestion has a one-sentence `reason`** generated before its title, then thrown away. Making
+  the model justify first is meant to improve the suggestion itself.
+- Model: `gpt-6.1-terra`. A typo in the model name (`gpt-6.1-tera`) caused a 404 at first.
+
+## Nov 28 — Choosing the evaluation approach
+
+- **Pooled judgments alone are risky:** the new system may surface songs no baseline found.
+- **Pool completion fixes this:** grading every unjudged song in our system's top 10 makes the @10
+  metrics fair.
+- **Each query has one confirmed answer**, so known-item metrics (MRR, Success@10, the answer's rank)
+  are the primary measures. nDCG@10 is secondary, because grade-1 ("matches some clues") is
+  subjective.
+- Plan: report results by clue type, and use the LLM as a pool source rather than a scored system.
+
+## Nov 29–30 — Corpus and answer coverage
+
+- **Corpus:** the most-viewed English songs from the Kaggle dataset
+  `carlosgdcj/genius-song-lyrics-with-language-information`, with `[Chorus]`-style headers removed.
+  Built in a Kaggle notebook, since the full dataset is several GB.
+- **The dataset effectively ends in 2021:** 8,773 songs from 2021, 1,402 from 2022, 19 from 2023.
+- **Answer coverage:**
+  - 200k corpus (view cutoff 5,285): 18 of 35 answers present.
+  - 400k corpus (cutoff 1,796): 23 of 35.
+- **The 12 missing answers, after searching the full dataset:**
+
+  | Reason | Songs | Fix |
+  |---|---|---|
+  | On Genius, too few views | I'll Catch You (359 views), Inside (314), Doctor Who (101) | force-included |
+  | Released after the dataset (2024) | Beautiful Things, Love Me Not, Neverender | query replaced |
+  | Not on Genius at all | You Jerk, Judas Iscariot, Twitching Heart, Darkness, Andalusia | query replaced |
+  | Not on Genius, and non-English | Nauji Metai (Lithuanian) | query replaced |
+
+- **Force-include:** `kaggle_400k_code` keeps a set of answer song ids regardless of views, and still
+  writes exactly 400k songs.
+
+## Nov 30 – Dec 1 — Replacing 9 queries
+
+- 9 queries had answers that can't be in the corpus, so they were swapped for solved posts from 2021,
+  which is inside the dataset's range.
+- **The extractor had to learn 2021 wording.** The subreddit's bot had a different name
+  (`TipOfMyCircuitBoard`) and phrasing ("Click here for a link to the answer!", "You cannot award a
+  point to yourself"). The first 2021 pull found 5 candidates; after the fix it found 33. The 2025
+  outputs stayed byte-identical.
+- **Pulls:** 300, then 600, then 1,200 posts per subreddit, giving 134 candidates.
+- **Screening:** a script ranked candidates by quoted-lyric signals; promising posts were read in full;
+  each answer was looked up in the corpus by hand.
+- **Five more answers were force-included:** My Stop, I Don't Want to Talk About It (Everything But
+  The Girl), Your Life and Mine, and two versions of This Is My Ringtone.
+
+  | Removed | Replacement | Answer |
+  |---|---|---|
+  | 1hrba02 | ko5d7z | Bright Lights Bigger City — CeeLo Green |
+  | 1hrfuw4 | koeig8 | How Soon Is Now? — The Smiths |
+  | 1hrgfx3 | kr9zx1 | Pong Dance — Vigiland |
+  | 1hqvo2h | kokgfx | Drowning — Street Light |
+  | 1hqvsmc | kor25b | This Is My Ringtone — Parry Gripp |
+  | 1hr9yb5 | kodb36 | My Stop — Lacrosse |
+  | 1itln51 | koq6iu | Your Life and Mine — Just Surrender |
+  | 1jomeip | kowoau | I Don't Want to Talk About It — Everything But The Girl |
+  | 1hqstu9 | krn60j | Just a Friend — Biz Markie (no-lyric query) |
+
+- **Manual fixes:**
+  - **kowoau:** the post contained "SOLVED: … by Everything but the girl", which would hand BM25 the
+    answer. That line was removed.
+  - **kokgfx:** the extractor picked the wrong comment; the answer was set by hand.
+- **Result:** all 35 answers are in the corpus. 32 queries have lyric clues and 3 have none (1hqsn5b,
+  1hqrrcz, krn60j).
+
+## Dec 2 — LLM pool run and matching to the corpus
+
+- `gpt-6.1-terra` ran on all 35 queries.
+- **The LLM's suggestions had to be mapped to corpus ids.** It only returns a title and an artist.
+  Two near misses had the right title but the wrong artist (The Get Up Kids' "I'll Catch You";
+  Mick Jenkins' "Drowning"), so matching requires both to match.
+- **How suggestions are matched:**
+  - Comparison ignores case, punctuation, accents, a leading "The" and "featuring…", and handles
+    Genius's title quirks (parentheses merged into the title, dropped apostrophes, mangled non-ASCII
+    such as "Cline Dion").
+  - A suggestion that's missing from the corpus becomes `null`.
+  - An acoustic or alternate version falls back to the original song; repeats of an id become `null`.
+- **295 of 345 suggestions matched.** The rest are songs the corpus doesn't have (mostly covers and
+  novelty songs).
+- **Result:** the answer is ranked first for 5 of 35 queries and in the top 10 for 7; MRR 0.160.
+- **Answer text doesn't always match the corpus** (Genius credits "quinn" as `osquinn`, and files
+  "Dance Floor Anthem" under a longer title), so the qrels should pin each answer to its corpus id by
+  hand.
+
+## Dec 2–3 — BM25 baselines
+
+- `bm25_baselines.py` writes two runs (top 100 per query):
+  - `bm25_raw`: the post title and body as written, searched over title + artist + lyrics.
+  - `bm25_lyrics`: the hand-segmented lyric spans, searched over lyrics only. The 3 no-lyric queries
+    get an empty ranking.
+- **Settings:** k1 1.2, b 0.75. No stopword removal, because lyric fragments ("I am here on my own")
+  are almost all stopwords. Apostrophes are dropped so "don't" matches "dont".
+- **Library:** first a hand-written implementation, checked against the formula on a toy corpus.
+  Then swapped for the `bm25s` library for credibility and on-disk index caching. Its top-10s were
+  identical except for one tie between equal scores.
+- **Results (answer rank):**
+
+  | System | Ranked first | In top 10 | In top 100 | MRR@10 |
+  |---|---|---|---|---|
+  | LLM | 5 | 7 | 7 | 0.160 |
+  | BM25, raw post | 0 | 1 | 2 | 0.014 |
+  | BM25, lyrics only | 5 | 9 | 13 | 0.163 |
+
+  The LLM and lyric BM25 succeed on different queries (only 1 shared top-10 hit), so pooling both
+  covers 15 of the 35 answers.
+- **The raw-post baseline is swamped by non-song pages** (reviews, interviews, poems) that match
+  words like "song", "disco" and "upbeat".
+
+## Dec 3 — Environment and automated corpus build
+
+- Project managed with `uv` (`pyproject.toml`, `uv.lock`).
+- `build_corpus.py` pushes the corpus script to Kaggle as a private script, waits for it to finish,
+  downloads `corpus_400k.csv`, and rebuilds the BM25 indexes. `clean_data.py` deletes those
+  generated files (~1.8 GB) so they can be rebuilt on demand.
+- The old 200k and one-off force-include notebook scripts were retired (kept in git history).
+
+## Dec 4 — Removing non-song pages from the corpus
+
+- **Genius hosts many pages that aren't songs.** In the raw-post run, 146 of 350 top-10 slots went to
+  pages tagged `misc`.
+- **What `misc` contains** (10,270 pages): poems and books (Shakespeare, Dickinson, the Bible),
+  TV scripts, stand-up, and Genius's own meta pages.
+- **Non-song pages outside `misc`:**
+  - Genius-run translation accounts (4,568 English translations of K-pop and Latin songs, plus
+    French, Portuguese, Polish and other translation and romanization accounts);
+  - editorial accounts (Genius, Rap Genius, Country Genius, Rap Critic reviews, quizzes).
+- **Heuristics that were tested and rejected:**
+  - long lines, which mark prose — too noisy, because many real songs are transcribed without line
+    breaks;
+  - title keywords ("Review", "Interview") — these would remove real songs.
+- **Filter added to the corpus script:** drop the `misc` tag and those named accounts; force-included
+  answers are always kept, and the corpus refills to 400k with real songs.
+- **Effect, measured on the current corpus:**
+  - 15,167 pages would be removed;
+  - no answers or LLM suggestions are affected;
+  - 205 of 350 raw-post top-10 slots would be cleared, and 11 of 320 lyric-run slots.
+- **Known residue:** some non-song pages remain under ordinary genre tags (interviews, essays), with no
+  reliable way to flag them.
+
+## Dec 5 — Rebuilding the corpus without non-song pages
+
+- **First real run of `build_corpus.py`:** the Kaggle push, the run, the download and the index
+  rebuild all worked first try.
+- **New corpus** (758 MB, down from 822 MB):
+  - 400,000 unique songs; minimum 53 views;
+  - tags: rap 141,574, pop 124,917, rock 95,937, R&B 26,575, country 10,997, no `misc`;
+  - no Genius translation or editorial accounts remain;
+  - all 8 force-included answers are present, and all 35 answers keep the same corpus ids.
+- **LLM run re-matched without new API calls:** 297/345 suggestions now match, up from 295. Two
+  suggestions were previously below the view cutoff: "Fall" (Clay Walker) and "The Heat Is On"
+  (Agnetha Fältskog).
+- **Results after the rebuild:**
+
+  | System | S@1 | S@10 | S@100 | MRR@10 |
+  |---|---|---|---|---|
+  | LLM | 5 | 7 | 7 | 0.160 |
+  | BM25 raw | 0 | 1 | 3 | 0.014 |
+  | BM25 lyrics | 5 | 8 | 13 | 0.160 |
+
+- **Why lyric BM25 lost one top-10 hit:** in 1hqrxvo the answer slipped from rank 10 to 11, below a
+  newly admitted real song ("Do You Remember Once Upon a Time" by Montell Jordan). Other ranks moved
+  by a few places, as idf and average document length shifted.
+- **Raw-post BM25 is still near zero.** Its failure was never mainly non-song pages: long
+  conversational posts match on common words. This is what the segmented system needs to beat.
