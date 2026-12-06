@@ -245,3 +245,68 @@ hit along the way. Newest entries at the bottom.
   by a few places, as idf and average document length shifted.
 - **Raw-post BM25 is still near zero.** Its failure was never mainly non-song pages: long
   conversational posts match on common words. This is what the segmented system needs to beat.
+
+## Dec 5 — Relevance judgment harness
+
+- **Scale** (from the pitch): 3 = the confirmed song, 2 = another version of it, 1 = a different song
+  matching some clues, 0 = no match.
+- **Answers pinned to corpus ids:** `answer_corpus_id` was added to every query in `queries_35.jsonl`. All 35
+  were checked by hand, including the two that title/artist matching can't find (osquinn's
+  "i hate it here" and Good Charlotte's "Dance Floor Anthem", which Genius files under a longer title).
+- **`llm_judge.py` grades the pool with an LLM, ten songs per request:**
+  - the pool is the top 10 of the LLM, raw BM25 and lyric BM25 runs: 924 songs to grade, plus the 35
+    answers (19–30 per query);
+  - the answer is always graded 3 without the model;
+  - the judge sees the full post, the confirmed answer (so it can recognise covers and remixes as 2s),
+    and each song's title, artist, year, tag and lyrics (capped at 3,000 characters);
+  - grades 0 and 1 are judged against the description, not against similarity to the answer;
+  - songs are sorted by corpus id within a request, so the judge can't tell which system or rank a
+    song came from;
+  - each grade has a one-sentence reason, saved in `labels/judgments.jsonl` for auditing, and TREC qrels
+    are written to `labels/qrels.txt`;
+  - already-judged songs are skipped, so pool completion for a new system only grades its new songs.
+- **First 200 grades, and tightening grade 1:**
+  - The first prompt counted any one "distinctive clue" as enough for a 1, including era + genre +
+    vocals. 118 of 200 songs got a 1. Examples: 26 of 27 songs for the "I can't breathe… drown" rap
+    query, Regina Spektor's "Hero" for a disco query, and every Barry White song.
+  - So many 1s would make nDCG unable to separate systems.
+  - The revised prompt requires two things for a 1: a close match on the most specific clue (usually
+    the remembered lyric, in a similar role such as a repeated hook), and no conflict with the other
+    firm clues (vocalist, era, genre, language). When unsure, choose 0.
+  - Re-grading the same 200 gave 178 0s, 20 1s, one 2 (Love Spit Love's cover of "How Soon Is Now?")
+    and one 3 ("This Is My Ringtone 2011", another page of the answer song, which the Reddit solver
+    linked). Every 1 kept by the new prompt had also been a 1 before.
+  - The remaining 1s look right: songs with the exact remembered hook ("Don't wanna talk about it",
+    "It's alright") and matching vocals and era.
+  - Spot-check errors: Chant Moore was called a female singer and dropped to 0; Dax's "I Can't Breathe",
+    a rap song repeating the line, got 0, which is arguably too strict.
+- **Bug caught:** the queries file already had an `answer_id` field (the Reddit comment id), so the
+  corpus id was renamed `answer_corpus_id` to avoid a duplicate JSON key.
+- **All 924 pooled songs graded** with the tightened prompt: 838 0s, 83 1s, two 2s (Love Spit Love's
+  cover of "How Soon Is Now?" and Mario's "Just a Friend 2002") and one extra 3. 26 of 35 queries have
+  at least one 1. A spot check of 12 random 1s found mostly close hook matches; two were generous
+  sound-alikes ("there upon a rainbow" for "once upon a dream", "Michelle" for "Giselle").
+
+## Dec 6 — Scope changes and the evaluation script
+
+- **Dropped from the rubric:**
+  - force-including each answer's known versions;
+  - tagging queries as accurate-lyric, misheard-lyric or no-lyric;
+  - separate written narratives. The original post serves as each query's narrative, and the
+    judge already reads it.
+- **`evaluate.py`:** nDCG@10 (linear gain, log2 discount, as in trec_eval), MRR@10 of the grade-3
+  song, and Success@10 over all 35 queries.
+  - Unjudged songs and suggestions not in the corpus count as 0.
+  - Queries a run returns nothing for score 0. Lyric BM25 has no input for the 3 no-lyric queries.
+  - `judged@10` shows pool coverage; all three baselines are at 100%.
+- **Baselines scored against the qrels:**
+
+  | System | nDCG@10 | MRR@10 | S@10 |
+  |---|---|---|---|
+  | LLM top 10 | 0.298 | 0.160 | 7/35 |
+  | BM25 raw | 0.058 | 0.043 | 2/35 |
+  | BM25 lyrics | 0.262 | 0.181 | 8/35 |
+
+- **Why these differ from the earlier answer-id numbers:** the qrels also grade "This Is My Ringtone
+  2011" as a 3 (another page of the kor25b answer). Both BM25 runs rank it in their top 10, which adds
+  a hit to each.

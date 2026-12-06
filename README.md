@@ -9,7 +9,7 @@ cp .env.example .env    # then fill in the keys
 
 | Variable | Used by |
 |---|---|
-| `OPENAI_API_KEY`, `OPENAI_MODEL` | `llm_rank.py` |
+| `OPENAI_API_KEY`, `OPENAI_MODEL` | `llm_rank.py`, `llm_judge.py` |
 | `KAGGLE_API_TOKEN` (from kaggle.com/settings/api) | `build_corpus.py` |
 
 Run every script with `uv run <script>.py`.
@@ -31,7 +31,7 @@ excluded: the `misc` tag and Genius's translation and editorial accounts.
 | File | Contents |
 |---|---|
 | `get_reddit_data.py` | Collects solved posts via the Arctic Shift API into `tot_data/candidates_*.jsonl` (`--after`, `--before`, `--limit`). |
-| `tot_data/queries_35.jsonl` | The 35 test queries: post text plus the confirmed `answer`. |
+| `tot_data/queries_35.jsonl` | The 35 test queries: post text plus the confirmed `answer` and its corpus id (`answer_corpus_id`). |
 | `labels/segmentation_baseline.json` | Hand-segmented clues per query (lyrics, title, artist, genre, era, …); schema in `labels/segmentation_schema.json`. |
 
 ## Systems
@@ -45,3 +45,19 @@ Each writes one JSON line per query to `runs/`, with a ranked list of songs carr
 | | `bm25_lyrics.jsonl` | BM25 on the hand-segmented lyric spans over lyrics only. |
 
 `bm25_baselines.py` builds the indexes on first run and reuses them; pass `--rebuild` after the corpus changes.
+
+## Relevance judgments
+
+`llm_judge.py` pools the top 10 of each run, then has an LLM grade the pooled songs ten per request
+against the post and the confirmed answer (`prompts/llm_judge.md`): 3 = the answer, 2 = another
+version of it, 1 = a different song matching some clues, 0 = no match. Answers are graded 3 without
+the model. Judgments and reasons go to `labels/judgments.jsonl` (a later line for the same song
+overrides an earlier one) and TREC qrels to `labels/qrels.txt`. Already-judged songs are skipped, so
+`uv run llm_judge.py --runs runs/<system>.jsonl` does pool completion; `--dry-run` prints a prompt.
+
+## Evaluation
+
+`uv run evaluate.py [runs...]` scores run files (default: all of `runs/`) against `labels/qrels.txt`:
+nDCG@10 with graded gains, MRR@10 of the grade-3 song, and Success@10. `judged@10` is the share of
+top-10 songs that have a judgment; anything under 100% needs pool completion first. `--per-query`
+prints each query's scores.
