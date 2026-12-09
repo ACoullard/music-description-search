@@ -43,6 +43,7 @@ Each writes one JSON line per query to `runs/`, with a ranked list of songs carr
 | `llm_rank.py` | `llm_top10.jsonl` | LLM top 10 from the segmented clues (`prompts/llm_rank.md`); suggestions are matched to the corpus by title and artist, `null` if absent. Resumable; `--dry-run` prints a prompt. |
 | `bm25_baselines.py` | `bm25_raw.jsonl` | BM25 (bm25s, k1 1.2, b 0.75) on the raw post over title + artist + lyrics. |
 | | `bm25_lyrics.jsonl` | BM25 on the hand-segmented lyric spans over lyrics only. |
+| `segmented.py` | `bm25_segmented.jsonl` | Lyric BM25 × a hand-set boost (0.25 each) for songs within 2 years of a stated era or whose Genius tag is a stated genre (a penalty for a negated one). `--sweep` prints metrics over a grid of weights. |
 
 `bm25_baselines.py` builds the indexes on first run and reuses them; pass `--rebuild` after the corpus changes.
 

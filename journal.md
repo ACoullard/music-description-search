@@ -310,3 +310,44 @@ hit along the way. Newest entries at the bottom.
 - **Why these differ from the earlier answer-id numbers:** the qrels also grade "This Is My Ringtone
   2011" as a 3 (another page of the kor25b answer). Both BM25 runs rank it in their top 10, which adds
   a hit to each.
+
+## Dec 8 — Segmented system (lyric BM25 + era/genre boost)
+
+- **Checking the clues against the answers first:**
+  - era clues: 21 queries; the answer's Genius year is inside the stated range for 16, and for 17
+    within ±2 years;
+  - genre clues: the corpus has only five tags (rap, pop, rock, rb, country), and most clues are
+    other words (disco, emo, screamo, electro, soul, indie). Literal tag names match the answer 8
+    times out of 10, counting negations.
+  - Genius tags are noisy: CeeLo's disco song is tagged rap, and Suicide Commando's "screamo/metal"
+    song is tagged pop. So the boosts are mild tiebreakers, not filters.
+- **Design decisions in `segmented.py`:**
+  - **Multiplicative:** `bm25 × (1 + w_era·in_era) × (1 ± w_genre·tag_match)`. This works the same at
+    any score size, and a boost can only reorder songs that already match the lyrics. Raw additive
+    boosts and hard filters were rejected.
+  - **Whole corpus:** bm25s `get_scores` gives a score for every song, and the boost is applied as a
+    vectorized step, so no top-k cutoff can hide the answer.
+  - **Era:** a match is a year within 2 of any era clue's range, with open-ended ranges allowed.
+  - **Genre:** only clues that literally name a tag count. Mapping descriptive genres ("emo" to rock)
+    is left to the A-tier query expansion, so that step can be measured on its own. A negated genre
+    is a penalty.
+  - **Weights:** hand-set at 0.25 each. No-lyric queries still return nothing.
+- **Sanity check:** with both weights at 0, the output matches `bm25_lyrics` exactly, apart from the
+  order of tied songs (duplicate pages).
+- **Result:** Success@10 rose from 8 to 11 and MRR@10 from 0.181 to 0.221. Every changed query
+  improved, and none got worse:
+  - How Soon Is Now? 18 → 3; Your Wildest Dreams 11 → 2; What You Waiting For? 25 → 2;
+  - Beast 10 → 7, Pong Dance 55 → 24;
+  - three answers entered the top 100.
+- **Weight sweep** (0–1.0 for each weight): any era weight from 0.1 to 0.5 gives 11/35. Genre alone
+  adds one hit (9/35). An era weight of 1.0 starts to hurt MRR (0.199–0.207), so 0.25 is not a lucky
+  pick.
+- **Pool completion:** 86 new songs graded (71 0s, 14 1s, one 2), for 1,045 qrels in total. The
+  baselines' nDCG dropped slightly, because the new 1s raise each query's ideal score.
+
+  | System | nDCG@10 | MRR@10 | S@10 |
+  |---|---|---|---|
+  | LLM top 10 | 0.286 | 0.160 | 7/35 |
+  | BM25 raw | 0.057 | 0.043 | 2/35 |
+  | BM25 lyrics | 0.254 | 0.181 | 8/35 |
+  | **BM25 segmented** | **0.307** | **0.221** | **11/35** |
