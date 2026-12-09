@@ -23,8 +23,10 @@ excluded: the `misc` tag and Genius's translation and editorial accounts.
 
 | Command | Effect |
 |---|---|
-| `uv run build_corpus.py` | Runs `kaggle_400k_code` as a private script on Kaggle, downloads `song_data/corpus_400k.csv`, and rebuilds the BM25 indexes in `indexes/`. |
-| `uv run clean_data.py` | Lists those generated files (~1.8 GB); add `--yes` to delete them. |
+| `uv run build_corpus.py` | Runs `kaggle_400k_code` as a private script on Kaggle, downloads `song_data/corpus_400k.csv`, and rebuilds every index in `indexes/` (word BM25 and phonetic). About 15 minutes. |
+| `uv run clean_data.py` | Lists those generated files (~3.5 GB); add `--yes` to delete them. |
+
+None of these generated files are in git: a fresh clone runs `uv run build_corpus.py` once.
 
 ## Queries and labels
 
@@ -44,8 +46,30 @@ Each writes one JSON line per query to `runs/`, with a ranked list of songs carr
 | `bm25_baselines.py` | `bm25_raw.jsonl` | BM25 (bm25s, k1 1.2, b 0.75) on the raw post over title + artist + lyrics. |
 | | `bm25_lyrics.jsonl` | BM25 on the hand-segmented lyric spans over lyrics only. |
 | `segmented.py` | `bm25_segmented.jsonl` | Lyric BM25 × a hand-set boost (0.25 each) for songs within 2 years of a stated era or whose Genius tag is a stated genre (a penalty for a negated one). `--sweep` prints metrics over a grid of weights. |
+| `phonetic.py` | `bm25_phonetic.jsonl` | BM25 over phoneme trigrams of the lyric spans (CMU dictionary), × the same era/genre boost. See below. |
 
 `bm25_baselines.py` builds the indexes on first run and reuses them; pass `--rebuild` after the corpus changes.
+
+### Phonetic system
+
+`phonemes.py` turns text into phonemes with the CMU Pronouncing Dictionary: first pronunciation,
+stress removed, unknown words skipped. Before skipping a word it tries apostrophe variants (`dont` →
+`don't`, `im` → `i'm`) and squeezes stretched letters (`alriiight` → `alright`). Phonemes are then
+cut into overlapping trigrams (`D_OW_N`) that run across word boundaries, so a misheard word split
+("osama" / "oh some a") still matches.
+
+`phonetic.py` indexes every song's lyrics as trigrams and scores the lyric spans with BM25 (the
+Lucene formula, k1 1.2, b 0.75, as bm25s uses), then applies `segmented.py`'s era/genre boost. The
+index is a sparse songs × trigrams matrix of BM25 weights, built directly because bm25s would need
+all ~430M trigram tokens in memory at once.
+
+| Command | Effect |
+|---|---|
+| `uv run phonetic.py --build` | Builds `indexes/phonetic/` (~3 min, ~2.7 GB RAM, 1.7 GB on disk) and saves CMU coverage of the corpus lyrics to its `meta.json`. `build_corpus.py` already does this. |
+| `uv run phonetic.py --check` | Compares scores with bm25s on the first 2,000 songs (agree to ~1e-5). |
+| `uv run phonetic.py` | Writes `runs/bm25_phonetic.jsonl`; `--w-era`, `--w-genre`, `--out` as in `segmented.py`. |
+| `uv run phonetic.py --sweep` | Metrics over a grid of boost weights; writes nothing. |
+| `uv run phonemes.py "some lyric"` | Shows each word's phonemes and the trigrams; with no argument, CMU coverage of the query lyric spans. |
 
 ## Relevance judgments
 

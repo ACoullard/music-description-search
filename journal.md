@@ -351,3 +351,61 @@ hit along the way. Newest entries at the bottom.
   | BM25 raw | 0.057 | 0.043 | 2/35 |
   | BM25 lyrics | 0.254 | 0.181 | 8/35 |
   | **BM25 segmented** | **0.307** | **0.221** | **11/35** |
+
+## Dec 9 — Phonetic system (phoneme trigrams + era/genre boost)
+
+- **Corpus rebuilt from scratch** with `build_corpus.py` (about 10 minutes on Kaggle). Re-running both
+  baselines and the segmented system gave identical metrics; the only differences in the run files
+  were the order of exactly tied songs below rank 10. The results above still stand.
+- **Phoneme conversion (`phonemes.py`):** CMU Pronouncing Dictionary, first pronunciation, stress
+  digits removed (a mishearing keeps the sounds, not the stress), unknown words skipped.
+  - The word tokenizer drops apostrophes, but CMU keys keep them (`don't`, not `dont`), and dropping
+    them turns `i'm` into `im`, which CMU reads as "ihm". So phonemes use their own tokenizer that
+    keeps apostrophes, falls back to the apostrophe-free or apostrophe-restored spelling, and maps
+    `im` to `i'm`.
+  - Stretched words (`oooo`, `alriiight`) are squeezed to `o` and `alright` before giving up. This is
+    counted separately, because it goes slightly beyond plain dictionary lookup.
+  - **Trigrams run across word boundaries**, because misheard lyrics often split words differently
+    ("osama" vs "oh some a"). Each lyric fragment and alternative is converted on its own, so no
+    trigram spans two fragments.
+- **CMU coverage:**
+
+  | | Words | CMU | Squeezed | Unknown |
+  |---|---|---|---|---|
+  | Query lyric spans | 347 | 96.8% | 1.4% | 1.7% |
+  | Corpus lyrics | 145.8M | 97.0% | 0.1% | 3.0% |
+
+  Unknown query words: raa ×2, atch, sharurararara, honeybun, nananana. Unknown corpus words are
+  mostly slang and contractions (gon, tryna, ayy, i'ma, finna, shawty), which is what the A− G2P
+  fallback is for.
+- **Index (`phonetic.py`):** bm25s needs every song's token list in memory at once, about 430M
+  trigrams (1,076 per song), too much for an 8.6 GB laptop. So the index is built directly: a
+  trigram's id is fixed by its three phonemes (39³ = 59,319 possible), each song's trigram counts go
+  into a sparse songs × trigrams matrix, and the Lucene BM25 weights (k1 1.2, b 0.75) are computed in
+  chunks. Build: 3 minutes, 2.7 GB peak memory, 1.7 GB on disk. A query is one sparse
+  matrix-vector product over all 400k songs, then the existing `boost()` from `segmented.py`
+  (0.25 / 0.25).
+- **Checked against bm25s:** on the first 2,000 corpus songs, indexed by bm25s from the same trigram
+  tokens, the largest score difference over all queries is 1e-5 (float32 rounding).
+- **Results** (nDCG is provisional: only 30% of the phonetic top 10 is judged, and unjudged songs
+  count as 0. MRR and S@10 are exact, since every answer is judged):
+
+  | System | nDCG@10 | MRR@10 | S@10 |
+  |---|---|---|---|
+  | BM25 lyrics | 0.254 | 0.181 | 8/35 |
+  | BM25 segmented | 0.307 | 0.221 | 11/35 |
+  | **BM25 phonetic** | *0.331* | **0.333** | **14/35** |
+
+- **Answer ranks that changed against segmented:** 7 better, 4 worse.
+  - Better: How You Love Me Now >100 → 1; Rescue Me >100 → 1; Drowning 27 → 1; Heavy 4 → 1;
+    Cruel Summer 32 → 7; How Soon Is Now? 3 → 2; The Crystal Lake >100 → 27.
+  - Worse: Beast 7 → 20 (the only lost top-10 hit), Bright Lights Bigger City 46 → 55, Pong Dance
+    24 → 28, Die Motherfucker Die 94 → >100.
+- **Not all of the gain is phonetic.** Trigrams that cross word boundaries also encode word order,
+  which word BM25 ignores. Cruel Summer ("osama, I am here on my own" for "out here on my own") is a
+  real sound-alike win, but "don't ever let me go" and "how can you love me now" are accurate lyrics
+  that probably gained from phrase order. A word-bigram BM25 run would separate the two effects.
+- **`build_corpus.py` now also builds the phonetic index**, so one command regenerates every file
+  `clean_data.py` deletes.
+- **To do:** pool completion for `runs/bm25_phonetic.jsonl` (needs the OpenAI key) before reporting
+  its nDCG; a weight sweep for the boost.

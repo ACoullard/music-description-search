@@ -1,6 +1,6 @@
 """
 Rebuild song_data/corpus_400k.csv by running kaggle_400k_code as a private script on Kaggle,
-where the Genius dataset lives, then download its output and rebuild the BM25 indexes.
+where the Genius dataset lives, then download its output and rebuild the BM25 indexes (word and phonetic).
 
 Requires a Kaggle API token (kaggle.com/settings/api): KAGGLE_API_TOKEN in .env,
 or saved to ~/.kaggle/access_token.
@@ -24,6 +24,7 @@ from kaggle.api.kaggle_api_extended import KaggleApi  # noqa: E402
 from kagglesdk.kernels.types.kernels_enums import KernelWorkerStatus  # noqa: E402
 
 from bm25_baselines import CORPUS, build_indexes  # noqa: E402
+import phonetic  # noqa: E402
 
 SCRIPT = Path("kaggle_400k_code")
 DATASET = "carlosgdcj/genius-song-lyrics-with-language-information"
@@ -73,6 +74,7 @@ def main():
     CORPUS.parent.mkdir(exist_ok=True)
     download(api, kernel)
     build_indexes()
+    phonetic.build()
 
 
 if __name__ == "__main__":
