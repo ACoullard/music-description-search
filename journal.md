@@ -409,3 +409,28 @@ hit along the way. Newest entries at the bottom.
   `clean_data.py` deletes.
 - **To do:** pool completion for `runs/bm25_phonetic.jsonl` (needs the OpenAI key) before reporting
   its nDCG; a weight sweep for the boost.
+
+## Dec 10 — Pool completion for the phonetic system
+
+- **225 new songs graded** from the phonetic top 10: 201 0s, 22 1s and two 2s. The 2s are covers of
+  the koeig8 and 1hqrw9j answers that the phonetic run found. Qrels now total 1,270.
+- **Final B / B+ results** (all runs 100% judged in the top 10). Every nDCG fell slightly, because the
+  new 1s and 2s raise each query's ideal score.
+
+  | System | nDCG@10 | MRR@10 | S@10 |
+  |---|---|---|---|
+  | LLM top 10 | 0.276 | 0.160 | 7/35 |
+  | BM25 raw | 0.055 | 0.043 | 2/35 |
+  | BM25 lyrics | 0.247 | 0.181 | 8/35 |
+  | BM25 segmented | 0.295 | 0.221 | 11/35 |
+  | **BM25 phonetic** | **0.373** | **0.333** | **14/35** |
+- **Phonetic index rebuilt locally** (`phonetic.py --build`, about 4.5 minutes): 230.6M nonzeros and
+  97.0% CMU coverage, the same as the Dec 9 build. The rebuilt run scores identically. One query's top
+  10 and five deeper rankings differ only in the order of tied songs.
+- **Phonetic boost sweep** (MRR and S@10 are exact; nDCG is only fully judged at 0.25 / 0.25):
+  - **With no boost, phonetic BM25 already beats word BM25 on lyrics:** S@10 10 vs 8, MRR 0.238 vs
+    0.181.
+  - The era boost does most of the rest. Any era weight from 0.25 to 1.0 gives 14/35, and 0.1 gives
+    13/35. Genre on its own adds one hit (11/35) and a little MRR on top of era.
+  - Results are flat from 0.25 to 0.5: the best MRR is 0.336 (era 0.5–1.0, genre ≥ 0.25), against
+    0.333 at the defaults. The shared 0.25 / 0.25 weights are kept, with no per-system tuning.
