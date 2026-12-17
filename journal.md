@@ -500,3 +500,48 @@ hit along the way. Newest entries at the bottom.
   - BM25 also can't express "not rock" or "not rap", which the boost penalizes.
 - **The no-lyric queries didn't gain** either. Title, genre and decade alone are too generic to find
   the answer among 400k songs.
+
+## Dec 16: query expansion (A2)
+
+- **Why:** people describe genre and era in words the corpus doesn't have ("screamo", "late 90s",
+  "5 years back"), but Genius has only five tags and a year. Before this, only genre clues naming a tag
+  exactly counted, so 9 of the 19 queries with genre clues got no genre boost ("electronic",
+  "screamo", "soul", "indie pop", ...). Era ranges were resolved by hand.
+- **`expansion.py`:**
+  - **Genre:** a hand-built table listing the descriptive terms for each Genius tag. Broad terms are
+    listed under several tags ("disco" under pop and r&b; "acoustic", "singer songwriter" under pop,
+    rock and country). Terms are matched longest first, so "pop punk" → rock, not pop. A negated
+    clue's tags are penalised and removed from the boosted set ("acoustic, not pop" → rock, country).
+    The table was written from general genre knowledge before looking at the answer songs' tags.
+  - **Era:** a rule parser over the era clue text: year ranges, decades with early/mid/late
+    (0–3, 3–6, 6–9), "post/before" a year, "old" → before 2000, "older" opens the start, and
+    "recent" / "N years back" relative to the post's year. Mentions in one clue merge into one span.
+  - It agreed with the hand ranges on most clues. The differences: early/late are a year tighter,
+    "between 2009-2012" gets its start back (the hand record had it open), and "around 5 years back"
+    becomes 2016 instead of "up to 2016".
+- **Plugged in** via `--expand genre era` on `segmented.py` and `phonetic.py`, which replaces the hand
+  clues before the same 0.25/0.25 boost. Without the flag the runs are unchanged (word run identical;
+  phonetic top 10s identical, only float ties below rank 10 reorder).
+- **Pool completion:** 98 new songs (expanded runs plus genre-only/era-only ablations), 89 0s and 9
+  1s. Qrels: 1,607. The new 1s raise the ideal DCG for their queries, so the existing runs' nDCG
+  dips slightly (segmented 0.289 → 0.288, phonetic 0.364 → 0.361).
+
+  | System | nDCG@10 | MRR@10 | S@10 |
+  |---|---|---|---|
+  | Segmented | 0.288 | 0.221 | 11/35 |
+  | + genre expansion | 0.288 | 0.221 | 11/35 |
+  | + era expansion | 0.288 | 0.226 | 11/35 |
+  | + both | 0.289 | 0.226 | 11/35 |
+  | Phonetic | 0.361 | 0.333 | 14/35 |
+  | + genre expansion | 0.376 | 0.333 | 14/35 |
+  | + era expansion | 0.362 | 0.351 | 15/35 |
+  | **+ both** | **0.377** | **0.351** | **15/35** |
+
+- **Findings:**
+  - **Genre expansion only improves nDCG.** It lifts grade-1 songs (same-style songs) into the top 10
+    for "indie" and "emo ish" queries but moves no answer.
+  - **Era expansion moves answers, via tighter ranges.** kr9zx1 ("around 5 years back"): the answer
+    enters the phonetic top 10 at #8. koeig8 ("80s or early 90s"): #2 → #1. Both come from narrower
+    windows that drop competing songs.
+  - The gains are small, a single query for S@10, so they need the bootstrap test (A1) before being
+    called real.

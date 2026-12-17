@@ -47,6 +47,7 @@ Each writes one JSON line per query to `runs/`, with a ranked list of songs carr
 | | `bm25_lyrics.jsonl` | BM25 on the hand-segmented lyric spans over lyrics only. |
 | `segmented.py` | `bm25_segmented.jsonl` | Lyric BM25 × a hand-set boost (0.25 each) for songs within 2 years of a stated era or whose Genius tag is a stated genre (a penalty for a negated one). `--sweep` prints metrics over a grid of weights. |
 | `phonetic.py` | `bm25_phonetic.jsonl` | BM25 over phoneme trigrams of the lyric spans (CMU dictionary), × the same era/genre boost. See below. |
+| `expansion.py` | `bm25_segmented_expanded.jsonl`, `bm25_phonetic_expanded.jsonl` | Query expansion: maps descriptive genre terms to Genius tags ("screamo" → rock) and parses era text into year ranges ("late 90s" → 1996–1999, "5 years back" from the post date). `segmented.py` and `phonetic.py` take `--expand genre era` to use it in place of the hand-segmented clues; `uv run expansion.py` prints each query's expansion. |
 | `metadata.py` | `fusion_lyrics.jsonl`, `fusion_phonetic.jsonl` | BM25 over a metadata document per song (title, artist, tag, decade), queried with the title, genre and era clues, fused with the word or phonetic lyric score: `lyric/max + 0.7 · meta/max`. `--tune` grid-searches k1, b, query fields and the weight, with a leave-one-out estimate. |
 
 `bm25_baselines.py` builds the indexes on first run and reuses them; pass `--rebuild` after the corpus changes.

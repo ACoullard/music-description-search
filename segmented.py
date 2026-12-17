@@ -6,12 +6,14 @@ with a hand-set boost for songs matching the stated era or genre, over the whole
 
 A song is in the era if its year is within ERA_TOLERANCE years of any era clue's range. Only genre
 clues naming a Genius tag ("rock", "rap", "r&b", ...) count; a negated one ("not rap") penalises
-that tag instead. Queries without lyric clues get an empty ranking.
+that tag instead. Queries without lyric clues get an empty ranking. `--expand` first maps the genre
+and/or era clues through expansion.py ("screamo" → rock, "late 90s" → 1996–1999).
 
 Usage:
   uv run segmented.py                        # write runs/bm25_segmented.jsonl
   uv run segmented.py --w-era 0.5 --w-genre 0
   uv run segmented.py --sweep                # metrics over a grid of weights; writes nothing
+  uv run segmented.py --expand genre era --out runs/bm25_segmented_expanded.jsonl
 """
 
 import argparse
@@ -23,8 +25,9 @@ import bm25s
 import numpy as np
 import pandas as pd
 
-from bm25_baselines import CORPUS, INDEXES, RUNS, SEGMENTS, lyric_queries, tokenize
+from bm25_baselines import CORPUS, INDEXES, RUNS, lyric_queries, tokenize
 from evaluate import evaluate, load_qrels, mean
+from expansion import expanded_segments
 
 OUT = RUNS / "bm25_segmented.jsonl"
 W_ERA = 0.25
@@ -72,14 +75,14 @@ def rank(scores: np.ndarray, depth: int) -> list[int]:
     return [int(i) for i in top[np.argsort(-scores[top], kind="stable")] if scores[i] > 0]
 
 
-def write_run(songs: pd.DataFrame, rankings: dict[str, tuple[list[int], np.ndarray]]):
-    with OUT.open("w", encoding="utf-8") as f:
+def write_run(path: Path, songs: pd.DataFrame, rankings: dict[str, tuple[list[int], np.ndarray]]):
+    with path.open("w", encoding="utf-8") as f:
         for qid, (top, scores) in rankings.items():
             ranking = [{"rank": r, "corpus_id": songs.at[i, "id"], "title": songs.at[i, "title"],
                         "artist": songs.at[i, "artist"], "score": round(float(scores[i]), 4)}
                        for r, i in enumerate(top, 1)]
-            f.write(json.dumps({"id": qid, "system": OUT.stem, "ranking": ranking}, ensure_ascii=False) + "\n")
-    print(f"wrote {OUT}")
+            f.write(json.dumps({"id": qid, "system": path.stem, "ranking": ranking}, ensure_ascii=False) + "\n")
+    print(f"wrote {path}")
 
 
 def sweep(base: dict[str, np.ndarray], segments: dict[str, dict], years: np.ndarray, tags: np.ndarray,
@@ -102,13 +105,16 @@ def main():
     parser.add_argument("--w-era", type=float, default=W_ERA)
     parser.add_argument("--w-genre", type=float, default=W_GENRE)
     parser.add_argument("--depth", type=int, default=100, help="results kept per query")
+    parser.add_argument("--expand", nargs="+", choices=["genre", "era"], default=[],
+                        help="map these clues through expansion.py first")
+    parser.add_argument("--out", type=Path, default=OUT)
     parser.add_argument("--sweep", action="store_true", help="print metrics over a grid of weights")
     args = parser.parse_args()
 
     retriever = bm25s.BM25.load(INDEXES / "lyrics", load_corpus=True, mmap=True)
     songs = load_songs(retriever)
     years, tags = songs["year"].to_numpy(), songs["tag"].to_numpy()
-    segments = {r["id"]: r["segments"] for r in json.loads(SEGMENTS.read_text(encoding="utf-8"))}
+    segments = expanded_segments(args.expand)
     base = {qid: bm25_scores(retriever, text) for qid, text in lyric_queries().items()}
 
     if args.sweep:
@@ -120,7 +126,7 @@ def main():
         boosted = scores * boost(segments[qid], years, tags, args.w_era, args.w_genre)
         rankings[qid] = (rank(boosted, args.depth), boosted)
     RUNS.mkdir(exist_ok=True)
-    write_run(songs, rankings)
+    write_run(args.out, songs, rankings)
 
 
 if __name__ == "__main__":

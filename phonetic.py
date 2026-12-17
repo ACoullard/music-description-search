@@ -18,6 +18,7 @@ Usage:
   uv run phonetic.py                         # write runs/bm25_phonetic.jsonl (weights 0.25 / 0.25)
   uv run phonetic.py --w-era 0 --w-genre 0 --out runs/bm25_phonetic_noboost.jsonl
   uv run phonetic.py --sweep                 # metrics over a grid of weights; writes nothing
+  uv run phonetic.py --expand genre era --out runs/bm25_phonetic_expanded.jsonl
 """
 
 import argparse
@@ -31,8 +32,9 @@ import numpy as np
 import pandas as pd
 from scipy import sparse
 
-from bm25_baselines import B, CORPUS, INDEXES, K1, RUNS, SEGMENTS, lyric_queries
+from bm25_baselines import B, CORPUS, INDEXES, K1, RUNS, lyric_queries
 from evaluate import evaluate, load_qrels, mean
+from expansion import expanded_segments
 from phonemes import CMU, STRESS_RE, word_phonemes, words
 from segmented import SWEEP_WEIGHTS, W_ERA, W_GENRE, boost, rank
 
@@ -219,6 +221,8 @@ def main():
     parser.add_argument("--w-era", type=float, default=W_ERA)
     parser.add_argument("--w-genre", type=float, default=W_GENRE)
     parser.add_argument("--depth", type=int, default=100, help="results kept per query")
+    parser.add_argument("--expand", nargs="+", choices=["genre", "era"], default=[],
+                        help="map these clues through expansion.py first")
     parser.add_argument("--out", type=Path, default=OUT)
     parser.add_argument("--sweep", action="store_true", help="print metrics over a grid of weights")
     args = parser.parse_args()
@@ -233,7 +237,7 @@ def main():
     weights, ids = load_index()
     songs = load_songs(ids)
     years, tags = songs["year"].to_numpy(), songs["tag"].to_numpy()
-    segments = {r["id"]: r["segments"] for r in json.loads(SEGMENTS.read_text(encoding="utf-8"))}
+    segments = expanded_segments(args.expand)
     base = {qid: weights @ query_vector(text) for qid, text in lyric_queries().items()}
 
     if args.sweep:
