@@ -2,8 +2,8 @@
 Phonetic system (B+): BM25 over phoneme trigrams of the lyrics, times the segmented system's
 hand-set era/genre boost.
 
-Songs and lyric fragments are converted to phonemes with the CMU dictionary (phonemes.py,
-unknown words skipped) and tokenized as overlapping phoneme trigrams. Each lyric fragment and
+Songs and lyric fragments are converted to phonemes with the CMU dictionary, falling back to a
+G2P model for words it lacks (phonemes.py), and tokenized as overlapping phoneme trigrams. Each lyric fragment and
 alternative is converted separately, so no trigram spans two fragments.
 
 The index is a songs × trigrams sparse matrix of precomputed BM25 weights (Lucene variant,
@@ -35,7 +35,7 @@ from scipy import sparse
 from bm25_baselines import B, CORPUS, INDEXES, K1, RUNS, lyric_queries
 from evaluate import evaluate, load_qrels, mean
 from expansion import expanded_segments
-from phonemes import CMU, STRESS_RE, word_phonemes, words
+from phonemes import CMU, OUTCOMES, STRESS_RE, prefetch_g2p, word_phonemes, words
 from segmented import SWEEP_WEIGHTS, W_ERA, W_GENRE, boost, rank
 
 INDEX = INDEXES / "phonetic"
@@ -127,13 +127,14 @@ def bm25_weights(tf: sparse.csr_matrix, lengths: np.ndarray, k1: float = K1, b: 
 
 def build():
     corpus = pd.read_csv(CORPUS, usecols=["id", "lyrics"], dtype=str, keep_default_na=False)
-    print(f"converting {len(corpus):,} songs to phoneme trigrams")
     word_counts = Counter()
-    def texts():
-        for lyrics in corpus["lyrics"]:
-            word_counts.update(words(lyrics))
-            yield lyrics
-    tf, lengths = count_matrix(texts())
+    for lyrics in corpus["lyrics"]:
+        word_counts.update(words(lyrics))
+    start = time.time()
+    prefetch_g2p(word_counts)
+    print(f"G2P for words missing from CMU: {time.time() - start:.0f}s")
+    print(f"converting {len(corpus):,} songs to phoneme trigrams")
+    tf, lengths = count_matrix(corpus["lyrics"])
     ids = corpus["id"].to_numpy()
     del corpus
     weights = bm25_weights(tf, lengths)
@@ -143,17 +144,17 @@ def build():
         np.save(INDEX / f"{name}.npy", getattr(weights, name))
     np.save(INDEX / "ids.npy", ids)
 
-    outcome, unknown = Counter(), Counter()
+    outcome, types, predicted = Counter(), Counter(), Counter()
     for w, n in word_counts.items():
         how = word_phonemes(w)[1]
         outcome[how] += n
-        if how == "unknown":
-            unknown[w] = n
-    total = sum(outcome.values())
+        types[how] += 1
+        if how == "g2p":
+            predicted[w] = n
     meta = {"songs": len(ids), "nnz": int(weights.nnz), "avg_trigrams": float(lengths.mean()),
-            "k1": K1, "b": B, "phones": PHONES,
-            "lyric_words": total, "coverage": {k: outcome[k] for k in ("cmu", "squeezed", "unknown")},
-            "unknown_types": len(unknown), "top_unknown": unknown.most_common(50)}
+            "k1": K1, "b": B, "phones": PHONES, "lyric_words": sum(outcome.values()),
+            "coverage": {k: outcome[k] for k in OUTCOMES}, "coverage_types": {k: types[k] for k in OUTCOMES},
+            "top_g2p": [(w, n, " ".join(word_phonemes(w)[0])) for w, n in predicted.most_common(50)]}
     (INDEX / "meta.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
     print(f"indexed {len(ids):,} songs, {weights.nnz:,} nonzeros, {lengths.mean():.0f} trigrams/song")
     print_coverage(meta)
@@ -163,8 +164,8 @@ def print_coverage(meta: dict):
     total = meta["lyric_words"]
     print(f"corpus lyric words: {total:,}")
     for how, n in meta["coverage"].items():
-        print(f"  {how:<9} {n:12,}  {n / total:6.1%}")
-    print("most common unknown:", ", ".join(w for w, _ in meta["top_unknown"][:25]))
+        print(f"  {how:<9} {n:12,}  {n / total:6.1%}  ({meta['coverage_types'][how]:,} distinct)")
+    print("most common G2P words:", ", ".join(f"{w} ({ph})" for w, _, ph in meta["top_g2p"][:15]))
 
 
 def load_index() -> tuple[sparse.csr_matrix, np.ndarray]:

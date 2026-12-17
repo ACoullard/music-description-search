@@ -46,7 +46,7 @@ Each writes one JSON line per query to `runs/`, with a ranked list of songs carr
 | `bm25_baselines.py` | `bm25_raw.jsonl` | BM25 (bm25s, k1 1.2, b 0.75) on the raw post over title + artist + lyrics. |
 | | `bm25_lyrics.jsonl` | BM25 on the hand-segmented lyric spans over lyrics only. |
 | `segmented.py` | `bm25_segmented.jsonl` | Lyric BM25 × a hand-set boost (0.25 each) for songs within 2 years of a stated era or whose Genius tag is a stated genre (a penalty for a negated one). `--sweep` prints metrics over a grid of weights. |
-| `phonetic.py` | `bm25_phonetic.jsonl` | BM25 over phoneme trigrams of the lyric spans (CMU dictionary), × the same era/genre boost. See below. |
+| `phonetic.py` | `bm25_phonetic.jsonl` | BM25 over phoneme trigrams of the lyric spans (CMU dictionary, G2P fallback), × the same era/genre boost. See below. `bm25_phonetic*_cmu.jsonl` are the CMU-only runs from before the fallback. |
 | `expansion.py` | `bm25_segmented_expanded.jsonl`, `bm25_phonetic_expanded.jsonl` | Query expansion: maps descriptive genre terms to Genius tags ("screamo" → rock) and parses era text into year ranges ("late 90s" → 1996–1999, "5 years back" from the post date). `segmented.py` and `phonetic.py` take `--expand genre era` to use it in place of the hand-segmented clues; `uv run expansion.py` prints each query's expansion. |
 | `metadata.py` | `fusion_lyrics.jsonl`, `fusion_phonetic.jsonl` | BM25 over a metadata document per song (title, artist, tag, decade), queried with the title, genre and era clues, fused with the word or phonetic lyric score: `lyric/max + 0.7 · meta/max`. `--tune` grid-searches k1, b, query fields and the weight, with a leave-one-out estimate. |
 
@@ -55,8 +55,11 @@ Each writes one JSON line per query to `runs/`, with a ranked list of songs carr
 ### Phonetic system
 
 `phonemes.py` turns text into phonemes with the CMU Pronouncing Dictionary: first pronunciation,
-stress removed, unknown words skipped. Before skipping a word it tries apostrophe variants (`dont` →
-`don't`, `im` → `i'm`) and squeezes stretched letters (`alriiight` → `alright`). Phonemes are then
+stress removed. A word not in the dictionary is tried with apostrophe variants (`dont` → `don't`,
+`im` → `i'm`), with stretched letters squeezed (`alriiight` → `alright`) and with a dropped g restored
+(`ridin'` → `riding`), and otherwise goes to
+`g2p.py`: g2p_en's pretrained grapheme-to-phoneme model (trained on CMU, so the same phones), run in
+batches with numpy (`tryna` → T R IY N AH). `uv run g2p.py word ...` shows predictions. Phonemes are then
 cut into overlapping trigrams (`D_OW_N`) that run across word boundaries, so a misheard word split
 ("osama" / "oh some a") still matches.
 
@@ -67,11 +70,11 @@ all ~430M trigram tokens in memory at once.
 
 | Command | Effect |
 |---|---|
-| `uv run phonetic.py --build` | Builds `indexes/phonetic/` (~3 min, ~2.7 GB RAM, 1.7 GB on disk) and saves CMU coverage of the corpus lyrics to its `meta.json`. `build_corpus.py` already does this. |
+| `uv run phonetic.py --build` | Builds `indexes/phonetic/` (~5 min including G2P, ~2.7 GB RAM, 1.7 GB on disk) and saves CMU / G2P coverage of the corpus lyrics to its `meta.json`. `build_corpus.py` already does this. |
 | `uv run phonetic.py --check` | Compares scores with bm25s on the first 2,000 songs (agree to ~1e-5). |
 | `uv run phonetic.py` | Writes `runs/bm25_phonetic.jsonl`; `--w-era`, `--w-genre`, `--out` as in `segmented.py`. |
 | `uv run phonetic.py --sweep` | Metrics over a grid of boost weights; writes nothing. |
-| `uv run phonemes.py "some lyric"` | Shows each word's phonemes and the trigrams; with no argument, CMU coverage of the query lyric spans. |
+| `uv run phonemes.py "some lyric"` | Shows each word's phonemes and the trigrams; with no argument, CMU / G2P coverage of the query lyric spans. |
 
 ## Relevance judgments
 

@@ -582,3 +582,50 @@ hit along the way. Newest entries at the bottom.
 - **Effect on the test set:** two genre clues changed ("acoustic, singer songwriter" loses country;
   "disco" gains rock). No era clue changed. Segmented + expansion nDCG@10 0.289 → 0.291; phonetic
   + expansion unchanged (0.377 / 0.351 / 15/35). No new songs to judge.
+
+## Dec 16: grapheme-to-phoneme fallback (A−2)
+
+- **Before:** words missing from CMU were skipped: 1.7% of query lyric words (6 of 347) and 3.0% of
+  corpus lyric words (4.3M tokens, 246k distinct, mostly slang: gon, tryna, ayy, shawty, ridin).
+- **Model:** g2p_en's pretrained seq2seq GRU, trained on CMU so it outputs the same ARPAbet phones.
+  `g2p.py` runs it on batches of words with numpy, reading the weights straight from the package:
+  `import g2p_en` downloads NLTK data (a POS tagger for homographs in sentences) that single-word
+  prediction doesn't need. Batched output matches word-by-word output. As a sanity check it matches
+  CMU exactly on 72% of dictionary words (stress ignored), typical word accuracy for G2P.
+- **Dropped g:** the first build showed 17% of the G2P tokens were "-in'" forms whose "-ing" word is
+  in CMU, and the model mispronounced many ("smokin" → S K AH M IH N). They now use the "-ing"
+  pronunciation, as a spelling variant like "dont" → "don't", so "ridin'" in lyrics also matches
+  "riding" typed in a query.
+- **Lookup order:** CMU → apostrophe variants → squeezed letters → dropped g → G2P. The build counts
+  every corpus word first and predicts all missing ones in one batched run (87 s for 243k words).
+- **Coverage:**
+
+  | | Query lyric words | Corpus lyric words |
+  |---|---|---|
+  | CMU (incl. apostrophe variants) | 336 (96.8%) | 141,350,198 (97.0%) |
+  | Squeezed letters | 5 (1.4%) | 86,181 (0.1%) |
+  | Dropped g | 0 | 716,458 (0.5%, 3,310 distinct) |
+  | G2P | 6 (1.7%) | 3,608,152 (2.5%, 242,766 distinct) |
+  | Skipped | 0 (was 6) | 1 (was 4,324,611) |
+
+  The query words G2P converts: raa ×2, atch, sharurararara, honeybun, nananana.
+- **Index:** rebuilt (240M nonzeros, up from 231M; 1,127 trigrams/song, up from 1,076); `--check`
+  still agrees with bm25s to 1.1e-5. The CMU-only runs are kept as `runs/bm25_phonetic_cmu.jsonl`
+  and `runs/bm25_phonetic_expanded_cmu.jsonl`. `fusion_phonetic` was regenerated with the same
+  tuned settings (not re-tuned). Pool completion: 79 new songs (72 0s, 7 1s). Qrels: 1,686.
+
+  | System | nDCG@10 | MRR@10 | S@10 |
+  |---|---|---|---|
+  | Phonetic, CMU only | 0.360 | 0.333 | 14/35 |
+  | Phonetic, + G2P | 0.354 | 0.318 | 14/35 |
+  | Phonetic + expansion, CMU only | 0.376 | 0.351 | 15/35 |
+  | **Phonetic + expansion, + G2P** | **0.383** | **0.351** | **15/35** |
+  | Fusion phonetic, CMU only | 0.339 | 0.329 | 13/35 |
+  | Fusion phonetic, + G2P | 0.343 | 0.327 | 13/35 |
+
+- **Effect is small, as expected:** only 6 query words were missing, so the change is mostly on the
+  song side. Answer ranks move by at most 2. The one MRR loss: How You Love Me Now drops 1 → 2
+  behind Tyrese's "How You Gonna Act Like That". Its dropped-g words ("keepin'", "breakin'") now
+  have phonemes, and the trigrams they form across word boundaries (IH_NG_L, NG_L_AH: "-ing love")
+  match the query's "*something something* love me now". Songs gaining trigrams helps some queries
+  and costs others.

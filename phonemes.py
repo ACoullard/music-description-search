@@ -2,14 +2,16 @@
 Text -> phonemes -> phoneme trigrams, for the phonetic lyric model (B+).
 
 Each word is looked up in the CMU Pronouncing Dictionary (first pronunciation, stress digits
-removed, since a misheard lyric keeps the sounds but not the stress). Words the dictionary lacks
-are skipped. Lookup order for a word:
+removed, since a misheard lyric keeps the sounds but not the stress). Lookup order for a word:
   1. as written, apostrophes kept ("don't");
   2. apostrophe dropped/restored ("dont" -> "don't", "im" -> "i'm");
-  3. stretched letters squeezed ("alriiight" -> "alright", "oooo" -> "o").
+  3. stretched letters squeezed ("alriiight" -> "alright", "oooo" -> "o");
+  4. a dropped g restored ("ridin'" -> "riding"), as a spelling variant like "dont";
+  5. the G2P model (g2p.py) for anything else ("tryna", "shawty"), apostrophes dropped.
+`prefetch_g2p` runs the model once over many words, which is much faster than word by word.
 
 Trigrams run across word boundaries, because misheard lyrics often split words differently from
-the real ones ("osama" vs "oh some a"). Skipped words are simply left out of the phoneme stream.
+the real ones ("osama" vs "oh some a").
 
 Usage:
   uv run phonemes.py "Oooo...osama~ I am here on my own~"   # show one conversion
@@ -20,9 +22,12 @@ import argparse
 import re
 import sys
 from collections import Counter
+from collections.abc import Iterable
 from functools import lru_cache
 
 import cmudict
+
+import g2p
 
 WORD_RE = re.compile(r"[a-z]+(?:'[a-z]+)*")
 CURLY_APOSTROPHE_RE = re.compile(r"[’‘`]")
@@ -35,6 +40,8 @@ NO_APOSTROPHE = {"im": "i'm"}
 CMU: dict[str, list[list[str]]] = cmudict.dict()
 # "dont" -> "don't" for apostrophe-free spellings that are not words of their own.
 UNAPOSTROPHED = {w.replace("'", ""): w for w in CMU if "'" in w}
+OUTCOMES = ("cmu", "squeezed", "dropped_g", "g2p", "unknown")
+G2P: dict[str, tuple[str, ...]] = {}
 
 
 def words(text: str) -> list[str]:
@@ -54,8 +61,7 @@ def _lookup(word: str) -> str | None:
 
 
 @lru_cache(maxsize=1_000_000)
-def word_phonemes(word: str) -> tuple[tuple[str, ...] | None, str]:
-    """(phonemes, how) with how in {"cmu", "squeezed", "unknown"}; phonemes is None when unknown."""
+def _dictionary_phonemes(word: str) -> tuple[tuple[str, ...] | None, str]:
     key = _lookup(word)
     how = "cmu"
     if key is None:
@@ -63,9 +69,28 @@ def word_phonemes(word: str) -> tuple[tuple[str, ...] | None, str]:
             if squeezed != word and (key := _lookup(squeezed)):
                 how = "squeezed"
                 break
+    if key is None and (stem := word.rstrip("'")).endswith("in") and (key := _lookup(stem + "g")):
+        how = "dropped_g"
     if key is None:
         return None, "unknown"
     return tuple(STRESS_RE.sub("", p) for p in CMU[key][0]), how
+
+
+def prefetch_g2p(words: Iterable[str]):
+    """Predicts, in one batched run, every word here that the dictionary lacks."""
+    todo = sorted({key for w in words
+                   if _dictionary_phonemes(w)[0] is None and (key := w.replace("'", "")) not in G2P})
+    G2P.update(zip(todo, (tuple(STRESS_RE.sub("", p) for p in ph) for ph in g2p.predict(todo))))
+
+
+def word_phonemes(word: str) -> tuple[tuple[str, ...] | None, str]:
+    """(phonemes, how) with how in OUTCOMES; phonemes is None when unknown."""
+    phones, how = _dictionary_phonemes(word)
+    if phones is not None:
+        return phones, how
+    prefetch_g2p([word])
+    phones = G2P[word.replace("'", "")]
+    return (phones, "g2p") if phones else (None, "unknown")
 
 
 def phonemes(text: str) -> list[str]:
@@ -83,15 +108,15 @@ def phoneme_trigrams(text: str) -> list[str]:
 
 
 def coverage(texts) -> Counter:
-    """Word counts by lookup outcome (cmu / squeezed / unknown), plus the unknown words themselves."""
-    outcome, unknown = Counter(), Counter()
+    """Word counts by lookup outcome, plus the words the dictionary lacks."""
+    outcome, missing = Counter(), Counter()
     for text in texts:
         for w in words(text):
             how = word_phonemes(w)[1]
             outcome[how] += 1
-            if how == "unknown":
-                unknown[w] += 1
-    return outcome, unknown
+            if how in ("g2p", "unknown"):
+                missing[w] += 1
+    return outcome, missing
 
 
 def show(text: str):
@@ -112,12 +137,14 @@ def main():
 
     from bm25_baselines import lyric_queries
     queries = {qid: text for qid, text in lyric_queries().items() if text}
-    outcome, unknown = coverage(queries.values())
+    outcome, missing = coverage(queries.values())
     total = sum(outcome.values())
     print(f"query lyric words: {total} over {len(queries)} queries")
-    for how in ("cmu", "squeezed", "unknown"):
+    for how in OUTCOMES:
         print(f"  {how:<9} {outcome[how]:5}  {outcome[how] / total:6.1%}")
-    print("unknown:", ", ".join(f"{w}×{n}" if n > 1 else w for w, n in unknown.most_common()))
+    print("not in CMU:")
+    for w, n in missing.most_common():
+        print(f"  {w:<16} {' '.join(word_phonemes(w)[0] or ['-']):<28} {'×' + str(n) if n > 1 else ''}")
 
 
 if __name__ == "__main__":
