@@ -545,3 +545,40 @@ hit along the way. Newest entries at the bottom.
     windows that drop competing songs.
   - The gains are small, a single query for S@10, so they need the bootstrap test (A1) before being
     called real.
+
+## Dec 16: expansion audit against real posts
+
+- **Source:** the 4,166 raw posts in `tot_data/raw/` (r/NameThatSong and r/tipofmytongue, 2021 and
+  2025), minus the 35 test posts so the table isn't fitted to the test set.
+- **Genre vocabulary:** NameThatSong's flairs and term counts across the posts. Frequent terms that
+  were missing: rapper/rapping, phonk, lofi, funky, electronica, jazz, blues, gospel/christian/worship,
+  reggae/dancehall/latin, drum and bass, hardstyle, industrial, nightcore. Added all of them.
+  Unmappable and left out: classical, piano, instrumental, orchestral, soundtrack, anime, ambient,
+  chill (no lyrics, or no matching tag: soundtrack probe artists were 63% rap, because of Hamilton).
+- **Tag check:** each style's tags were checked against the corpus, as the tag distribution of songs by
+  6–10 well-known artists of that style. A term lists every tag with ≥ 20% of those songs. Corrections
+  this caused:
+
+  | Term | Was | Corpus (probe artists) | Now |
+  |---|---|---|---|
+  | gospel | r&b | pop 63%, r&b 35% | pop, r&b |
+  | christian / worship | (none) | pop 60%, rock 40% | pop, rock |
+  | doo wop | r&b | pop 71%, rock 18% | pop |
+  | folk | country, rock | rock 73%, pop 23% | rock, pop |
+  | singer songwriter / acoustic | pop, rock, country | rock 54%, pop 41% | rock, pop |
+  | disco | pop, r&b | pop 50%, rock 26%, r&b 24% | pop, rock, r&b |
+  | funk | r&b | r&b 51%, rock 25%, pop 23% | r&b, rock, pop |
+  | ballad | 4 tags | (a song form, not a genre) | dropped; "power ballad" → rock, pop |
+
+  Confirmed as they were: EDM/house/trance → pop (95%+), grunge/metal/punk/emo → rock (91–100%), soul
+  → r&b (84%), hip hop → rap (97%), country → country (95%), indie and alternative → rock (80%+).
+- **Era phrasing** in 2,590 music posts. Decades are by far the most common (382 posts), then year
+  ranges (60), "around 2005" (44), "recent" (45), "N years ago" (33 digit, 4 spelled out), "a few
+  years ago" (21), "70s/80s" pairs (23), "the last N years" (13) and "early-mid" (12). Added: short
+  ranges ("2012-14"), "70/80s", "early-mid 2000s", spelled-out decades, before/after/since a decade,
+  spelled-out counts and "four to six years ago", "the last few years", "this/last year", "oldies"
+  → before 1980, and "no older than" (which used to open the wrong end). "When I was a kid" and
+  "modern" are too vague to map without the poster's age, so they're left out.
+- **Effect on the test set:** two genre clues changed ("acoustic, singer songwriter" loses country;
+  "disco" gains rock). No era clue changed. Segmented + expansion nDCG@10 0.289 → 0.291; phonetic
+  + expansion unchanged (0.377 / 0.351 / 15/35). No new songs to judge.
