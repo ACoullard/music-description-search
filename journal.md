@@ -434,3 +434,69 @@ hit along the way. Newest entries at the bottom.
     13/35. Genre on its own adds one hit (11/35) and a little MRR on top of era.
   - Results are flat from 0.25 to 0.5: the best MRR is 0.336 (era 0.5–1.0, genre ≥ 0.25), against
     0.333 at the defaults. The shared 0.25 / 0.25 weights are kept, with no per-system tuning.
+
+## Dec 16 — Dropping featured artists from the metadata index
+
+- **The A− metadata document originally included featured artists.** The point was to let a clue that
+  names a guest performer reach the song, since Genius keeps guests in a separate `features` column
+  that the corpus doesn't keep.
+- **No query in the test set could use it:**
+  - no answer depends on a featured artist;
+  - all 15 artist clues are "sounds like" comparisons, descriptions ("a Canadian band") or exclusions
+    ("not MCR"), and none names the real performer;
+  - only 409 of 400k titles contain "feat.".
+- **Removed from the contract** rather than rebuilding the corpus to index a field with no measurable
+  effect.
+- **Noted for the fusion system:** putting "similar" artist names into a metadata BM25 query would
+  boost songs *by* those artists, which are wrong by definition. Those mentions need to be left out,
+  or tested both ways.
+
+## Dec 16 — Metadata BM25 and weighted-sum fusion
+
+- **Metadata document per song:** title, artist, Genius tag and decade ("1980s"), indexed with the same
+  sparse BM25 code as the phonetic index. `phonetic.bm25_weights` now takes its vocabulary size from
+  the matrix.
+- **Metadata query:**
+  - always: title guesses, non-negated genres, and the decades each era clue covers (open ends clipped
+    to 1950–2029);
+  - optional and tuned: topic phrases (which can match titles: "Doctor Who", "drowning") and "sounds
+    like" artists;
+  - always left out: vocals clues (no metadata field describes the singer), negated genres, ruled-out
+    artists.
+- **Fusion:** `lyric / max(lyric) + w · meta / max(meta)`, applied to both word lyric BM25 and phonetic
+  BM25. Unlike the multiplicative boost, a song with no lyric match can now rank on metadata alone.
+- **Tuning:** a grid of 1,800 settings per lyric score: k1 (0.3–1.5), b (0–1), topic on/off, similar
+  artists on/off, query stopwords on/off, and w (0–1.0).
+  - The objective is MRR@10, with ties broken by MRR@100; both are exact.
+  - A leave-one-out estimate is reported, because 35 queries leave no held-out set.
+  - The first grid peaked at w = 0.5, between grid points, so 0.4 and 0.7 were added and the search
+    re-run (8 minutes).
+- **Tuning findings:**
+  - **Topic phrases and similar artists never help.** No top setting uses either. This confirms that
+    "sounds like Blink-182" pulls in Blink-182's own songs.
+  - **k1 barely matters.** Almost every term appears once in a metadata document, so with b = 0 the
+    weight just scales and normalization cancels it. b = 0 (no title-length penalty) is slightly
+    better.
+  - Chosen for both: k1 1.5, b 0, no topic or artists, w 0.7.
+  - **Tuned in-sample vs leave-one-out:** word fusion MRR@10 0.246 vs 0.207, phonetic fusion 0.329 vs
+    0.327. The word-fusion gain over the boost (0.221) disappears out of sample.
+- **Pool completion:** 239 new songs graded (218 0s, 19 1s, two 2s). The OpenAI credits ran out
+  before the last request; its 4 songs for 1joy7xy were graded after a top-up (all 0, so no metric
+  changed). Both fusion runs are 100% judged. Qrels: 1,509.
+
+  | System | nDCG@10 | MRR@10 | S@10 |
+  |---|---|---|---|
+  | BM25 segmented (word + boost) | 0.289 | 0.221 | 11/35 |
+  | Fusion, word lyrics | 0.292 | 0.246 | 11/35 |
+  | **BM25 phonetic (phonetic + boost)** | **0.364** | **0.333** | **14/35** |
+  | Fusion, phonetic | 0.342 | 0.329 | 13/35 |
+
+- **Fusion does not beat the hand-set boost.** It ties on word lyrics, and only in-sample; on
+  phonetic it is slightly worse.
+  - Gains: answers that were already near the top move to #1 (How Soon Is Now?, Your Wildest Dreams).
+  - Losses: Cruel Summer drops out of the phonetic top 100 (7 → none), and Pong Dance and The Crystal
+    Lake drop out too. The additive metadata score lets songs with no lyric match but a matching title
+    or decade outrank them, e.g. songs titled like the "Out here on my own" title guess.
+  - BM25 also can't express "not rock" or "not rap", which the boost penalizes.
+- **The no-lyric queries didn't gain** either. Title, genre and decade alone are too generic to find
+  the answer among 400k songs.

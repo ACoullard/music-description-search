@@ -110,7 +110,7 @@ def count_matrix(texts) -> tuple[sparse.csr_matrix, np.ndarray]:
 def bm25_weights(tf: sparse.csr_matrix, lengths: np.ndarray, k1: float = K1, b: float = B) -> sparse.csr_matrix:
     """Turns term counts into BM25 weights in place (Lucene idf, Robertson tf component)."""
     n_docs = tf.shape[0]
-    df = np.bincount(tf.indices, minlength=VOCAB)
+    df = np.bincount(tf.indices, minlength=tf.shape[1])
     idf = np.log(1 + (n_docs - df + 0.5) / (df + 0.5)).astype(np.float32)
     norm = (k1 * (1 - b + b * lengths / lengths.mean())).astype(np.float32)   # per song
     step = 20_000                    # songs per chunk, to keep temporaries small

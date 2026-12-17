@@ -4,3 +4,4 @@ song_data/*
 .env
 indexes/
 .venv/
+.vscode
