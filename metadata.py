@@ -1,17 +1,17 @@
 """
-Metadata BM25, fused with a lyric score by weighted sum.
+Metadata BM25, combined with a lyric score by weighted sum.
 
 Each song gets a short metadata document: title, artist, Genius tag and decade ("1980s"). It is
 queried with the non-lyric clues: title guesses, non-negated genres and the decades the era clues
 cover, plus (as tuned) topic phrases and "sounds like" artists. Vocals clues are left out because
 no metadata field describes the singer, as are negated genres and ruled-out artists.
 
-Fusion replaces segmented.py's multiplicative era/genre boost with a weighted sum of
+This replaces segmented.py's multiplicative era/genre boost with a weighted sum of
 max-normalised scores, so queries without lyric clues are ranked by metadata alone:
 
   score = lyric / max(lyric) + w · meta / max(meta)
 
-Two lyric scores are fused: word BM25 (bm25_lyrics) and phoneme-trigram BM25 (bm25_phonetic).
+It is applied to two lyric scores: word BM25 (bm25_lyrics) and phoneme-trigram BM25 (bm25_phonetic).
 
 --tune grid-searches the metadata BM25's k1 and b, the optional query fields, query stopword
 removal and w for each lyric score, maximising MRR@10 with ties broken by MRR@100 (both exact,
@@ -20,7 +20,7 @@ leave-one-out estimate: each query scored with the setting chosen on the other 3
 the chosen settings.
 
 Usage:
-  uv run metadata.py            # write runs/fusion_lyrics.jsonl and runs/fusion_phonetic.jsonl
+  uv run metadata.py            # write runs/bm25_lyrics_metadata.jsonl and runs/bm25_phonetic_metadata.jsonl
   uv run metadata.py --tune
 """
 
@@ -54,7 +54,7 @@ class Config:
     topic: bool               # add topic phrases to the metadata query
     similar_artists: bool     # add "sounds like" artist names
     stopwords: bool           # drop English stopwords from the metadata query
-    w: float                  # weight of the metadata score in the fusion
+    w: float                  # weight of the metadata score in the sum
 
 
 GRID = {"k1": [0.3, 0.6, 0.9, 1.2, 1.5], "b": [0.0, 0.25, 0.5, 0.75, 1.0],
@@ -105,14 +105,14 @@ def metadata_scores(weights: sparse.csr_matrix, vocab: dict[str, int], tokens: l
     return weights @ query.astype(np.float32)
 
 
-# ---------- fusion ----------
+# ---------- weighted sum ----------
 
 def normalised(scores: np.ndarray) -> np.ndarray:
     top = scores.max()
     return scores / top if top > 0 else np.zeros_like(scores)
 
 
-def fuse(lyric: np.ndarray, meta: np.ndarray, w: float) -> np.ndarray:
+def weighted_sum(lyric: np.ndarray, meta: np.ndarray, w: float) -> np.ndarray:
     return lyric + w * meta if w else lyric
 
 
@@ -128,8 +128,8 @@ def lyric_scores() -> tuple[dict[str, dict[str, np.ndarray]], pd.DataFrame]:
     return {"lyrics": word, "phonetic": phones}, songs
 
 
-def answer_ranks(fused: np.ndarray, answers: set[int]) -> int | None:
-    return next((r for r, i in enumerate(segmented.rank(fused, DEPTH), 1) if i in answers), None)
+def answer_ranks(combined: np.ndarray, answers: set[int]) -> int | None:
+    return next((r for r, i in enumerate(segmented.rank(combined, DEPTH), 1) if i in answers), None)
 
 
 # ---------- tuning ----------
@@ -140,7 +140,7 @@ def tune(bases: dict[str, dict[str, np.ndarray]], songs: pd.DataFrame, segments:
     answers = {qid: {position[sid] for sid, g in judged.items() if g == 3}
                for qid, judged in load_qrels().items()}
     qids = list(answers)
-    # Ties go to the earliest setting in this order: lightest fusion, then closest to BM25's defaults.
+    # Ties go to the earliest setting in this order: lightest metadata weight, then closest to BM25's defaults.
     configs = sorted((Config(*values) for values in product(*GRID.values())),
                      key=lambda c: (c.w, abs(c.k1 - 1.2), abs(c.b - 0.75), c.topic, c.similar_artists, c.stopwords))
     # rr[base][config] = (RR@10 per query, RR@100 per query)
@@ -154,7 +154,7 @@ def tune(bases: dict[str, dict[str, np.ndarray]], songs: pd.DataFrame, segments:
             for w in GRID["w"]:
                 config = Config(k1, b, topic, similar, stop, w)
                 for base, lyric in bases.items():
-                    ranks = [answer_ranks(fuse(lyric[q], meta[q], w), answers[q]) for q in qids]
+                    ranks = [answer_ranks(weighted_sum(lyric[q], meta[q], w), answers[q]) for q in qids]
                     rr[base][config] = (np.array([1 / r if r and r <= 10 else 0 for r in ranks]),
                                         np.array([1 / r if r else 0 for r in ranks]))
         print(f"  k1 {k1}, b {b} done", flush=True)
@@ -193,13 +193,13 @@ def write_runs(bases: dict[str, dict[str, np.ndarray]], songs: pd.DataFrame, seg
         rankings = {}
         for qid, scores in lyric.items():
             meta = normalised(metadata_scores(weights, vocab, metadata_query(segments[qid], config)))
-            fused = fuse(scores, meta, config.w)
-            rankings[qid] = (segmented.rank(fused, DEPTH), fused)
-        phonetic.write_run(RUNS / f"fusion_{base}.jsonl", songs, rankings)
+            combined = weighted_sum(scores, meta, config.w)
+            rankings[qid] = (segmented.rank(combined, DEPTH), combined)
+        phonetic.write_run(RUNS / f"bm25_{base}_metadata.jsonl", songs, rankings)
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Metadata BM25 fused with lyric BM25.")
+    parser = argparse.ArgumentParser(description="Metadata BM25 combined with lyric BM25.")
     parser.add_argument("--tune", action="store_true", help="grid-search the settings; writes nothing")
     args = parser.parse_args()
 

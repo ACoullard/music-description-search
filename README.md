@@ -48,7 +48,7 @@ Each writes one JSON line per query to `runs/`, with a ranked list of songs carr
 | `segmented.py` | `bm25_segmented.jsonl` | Lyric BM25 × a hand-set boost (0.25 each) for songs within 2 years of a stated era or whose Genius tag is a stated genre (a penalty for a negated one). `--sweep` prints metrics over a grid of weights. |
 | `phonetic.py` | `bm25_phonetic.jsonl` | BM25 over phoneme trigrams of the lyric spans (CMU dictionary, G2P fallback), × the same era/genre boost. See below. `bm25_phonetic*_cmu.jsonl` are the CMU-only runs from before the fallback. |
 | `expansion.py` | `bm25_segmented_expanded.jsonl`, `bm25_phonetic_expanded.jsonl` | Query expansion: maps descriptive genre terms to Genius tags ("screamo" → rock) and parses era text into year ranges ("late 90s" → 1996–1999, "5 years back" from the post date). `segmented.py` and `phonetic.py` take `--expand genre era` to use it in place of the hand-segmented clues; `uv run expansion.py` prints each query's expansion. |
-| `metadata.py` | `fusion_lyrics.jsonl`, `fusion_phonetic.jsonl` | BM25 over a metadata document per song (title, artist, tag, decade), queried with the title, genre and era clues, fused with the word or phonetic lyric score: `lyric/max + 0.7 · meta/max`. `--tune` grid-searches k1, b, query fields and the weight, with a leave-one-out estimate. |
+| `metadata.py` | `bm25_lyrics_metadata.jsonl`, `bm25_phonetic_metadata.jsonl` | BM25 over a metadata document per song (title, artist, tag, decade), queried with the title, genre and era clues, added to the word or phonetic lyric score: `lyric/max + 0.7 · meta/max`. `--tune` grid-searches k1, b, query fields and the weight, with a leave-one-out estimate. |
 
 `bm25_baselines.py` builds the indexes on first run and reuses them; pass `--rebuild` after the corpus changes.
 
@@ -96,3 +96,11 @@ prints each query's scores.
 (100,000 resamples of the 35 queries; `--metric mrr@10` for others). With no arguments it compares
 the best system (`bm25_phonetic_expanded`) with the best baseline (`bm25_lyrics`) and prints the mean
 difference, its 95% interval, and a two-sided p-value.
+
+## Report figures
+
+`report.ipynb` has the corpus report (size, years, tags, views, lyric length), the test-set and
+judgment summaries, and the result charts (metrics, per-query answer ranks, Success@k, bootstrap
+tests, phoneme coverage). It needs the corpus and the phonetic index's `meta.json`; run it with
+`uv run jupyter nbconvert --to notebook --execute --inplace report.ipynb` or in an editor using the
+project's `.venv`. Each chart is also saved to `figures/` as a PNG.

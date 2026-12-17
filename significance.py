@@ -25,12 +25,17 @@ SAMPLES = 100_000
 SEED = 0
 
 
+def bootstrap_means(diffs: np.ndarray, samples: int = SAMPLES, seed: int = SEED) -> np.ndarray:
+    """Mean per-query difference in each resample of the queries."""
+    rng = np.random.default_rng(seed)
+    return diffs[rng.integers(0, len(diffs), size=(samples, len(diffs)))].mean(axis=1)
+
+
 def paired_bootstrap(system: np.ndarray, baseline: np.ndarray, samples: int = SAMPLES,
                      seed: int = SEED) -> dict[str, float]:
     diffs = system - baseline
     observed = diffs.mean()
-    rng = np.random.default_rng(seed)
-    means = diffs[rng.integers(0, len(diffs), size=(samples, len(diffs)))].mean(axis=1)
+    means = bootstrap_means(diffs, samples, seed)
     low, high = np.percentile(means, [2.5, 97.5])
     return {"observed": observed, "low": low, "high": high,
             "p": float(np.mean(np.abs(means - observed) >= abs(observed)))}

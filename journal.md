@@ -447,11 +447,11 @@ hit along the way. Newest entries at the bottom.
   - only 409 of 400k titles contain "feat.".
 - **Removed from the contract** rather than rebuilding the corpus to index a field with no measurable
   effect.
-- **Noted for the fusion system:** putting "similar" artist names into a metadata BM25 query would
+- **Noted for the metadata system:** putting "similar" artist names into a metadata BM25 query would
   boost songs *by* those artists, which are wrong by definition. Those mentions need to be left out,
   or tested both ways.
 
-## Dec 16 — Metadata BM25 and weighted-sum fusion
+## Dec 16 — Metadata BM25 combined with the lyric score
 
 - **Metadata document per song:** title, artist, Genius tag and decade ("1980s"), indexed with the same
   sparse BM25 code as the phonetic index. `phonetic.bm25_weights` now takes its vocabulary size from
@@ -463,7 +463,7 @@ hit along the way. Newest entries at the bottom.
     like" artists;
   - always left out: vocals clues (no metadata field describes the singer), negated genres, ruled-out
     artists.
-- **Fusion:** `lyric / max(lyric) + w · meta / max(meta)`, applied to both word lyric BM25 and phonetic
+- **Weighted sum:** `lyric / max(lyric) + w · meta / max(meta)`, applied to both word lyric BM25 and phonetic
   BM25. Unlike the multiplicative boost, a song with no lyric match can now rank on metadata alone.
 - **Tuning:** a grid of 1,800 settings per lyric score: k1 (0.3–1.5), b (0–1), topic on/off, similar
   artists on/off, query stopwords on/off, and w (0–1.0).
@@ -478,20 +478,20 @@ hit along the way. Newest entries at the bottom.
     weight just scales and normalization cancels it. b = 0 (no title-length penalty) is slightly
     better.
   - Chosen for both: k1 1.5, b 0, no topic or artists, w 0.7.
-  - **Tuned in-sample vs leave-one-out:** word fusion MRR@10 0.246 vs 0.207, phonetic fusion 0.329 vs
-    0.327. The word-fusion gain over the boost (0.221) disappears out of sample.
+  - **Tuned in-sample vs leave-one-out:** words + metadata MRR@10 0.246 vs 0.207, phonetic + metadata 0.329 vs
+    0.327. The words + metadata gain over the boost (0.221) disappears out of sample.
 - **Pool completion:** 239 new songs graded (218 0s, 19 1s, two 2s). The OpenAI credits ran out
   before the last request; its 4 songs for 1joy7xy were graded after a top-up (all 0, so no metric
-  changed). Both fusion runs are 100% judged. Qrels: 1,509.
+  changed). Both metadata runs are 100% judged. Qrels: 1,509.
 
   | System | nDCG@10 | MRR@10 | S@10 |
   |---|---|---|---|
   | BM25 segmented (word + boost) | 0.289 | 0.221 | 11/35 |
-  | Fusion, word lyrics | 0.292 | 0.246 | 11/35 |
+  | Words + metadata BM25 | 0.292 | 0.246 | 11/35 |
   | **BM25 phonetic (phonetic + boost)** | **0.364** | **0.333** | **14/35** |
-  | Fusion, phonetic | 0.342 | 0.329 | 13/35 |
+  | Phonetic + metadata BM25 | 0.342 | 0.329 | 13/35 |
 
-- **Fusion does not beat the hand-set boost.** It ties on word lyrics, and only in-sample; on
+- **Metadata BM25 does not beat the hand-set boost.** It ties on word lyrics, and only in-sample; on
   phonetic it is slightly worse.
   - Gains: answers that were already near the top move to #1 (How Soon Is Now?, Your Wildest Dreams).
   - Losses: Cruel Summer drops out of the phonetic top 100 (7 → none), and Pong Dance and The Crystal
@@ -611,7 +611,7 @@ hit along the way. Newest entries at the bottom.
   The query words G2P converts: raa ×2, atch, sharurararara, honeybun, nananana.
 - **Index:** rebuilt (240M nonzeros, up from 231M; 1,127 trigrams/song, up from 1,076); `--check`
   still agrees with bm25s to 1.1e-5. The CMU-only runs are kept as `runs/bm25_phonetic_cmu.jsonl`
-  and `runs/bm25_phonetic_expanded_cmu.jsonl`. `fusion_phonetic` was regenerated with the same
+  and `runs/bm25_phonetic_expanded_cmu.jsonl`. `bm25_phonetic_metadata` was regenerated with the same
   tuned settings (not re-tuned). Pool completion: 79 new songs (72 0s, 7 1s). Qrels: 1,686.
 
   | System | nDCG@10 | MRR@10 | S@10 |
@@ -620,8 +620,8 @@ hit along the way. Newest entries at the bottom.
   | Phonetic, + G2P | 0.354 | 0.318 | 14/35 |
   | Phonetic + expansion, CMU only | 0.376 | 0.351 | 15/35 |
   | **Phonetic + expansion, + G2P** | **0.383** | **0.351** | **15/35** |
-  | Fusion phonetic, CMU only | 0.339 | 0.329 | 13/35 |
-  | Fusion phonetic, + G2P | 0.343 | 0.327 | 13/35 |
+  | Phonetic + metadata BM25, CMU only | 0.339 | 0.329 | 13/35 |
+  | Phonetic + metadata BM25, + G2P | 0.343 | 0.327 | 13/35 |
 
 - **Effect is small, as expected:** only 6 query words were missing, so the change is mostly on the
   song side. Answer ranks move by at most 2. The one MRR loss: How You Love Me Now drops 1 → 2
@@ -660,3 +660,29 @@ hit along the way. Newest entries at the bottom.
   - The LLM is not beaten significantly: it wins or loses big on individual queries (15/14/6), so
     the variance is high. It is a pooling source in the contract, not a baseline, but worth stating.
   - Query expansion and G2P effects are within noise at 35 queries, as expected for their size.
+
+## Dec 17: corpus report (B1) and report figures
+
+- **`report.ipynb`** holds the corpus report and every chart for the report; each figure is also saved
+  to `figures/`. The corpus is read in chunks (the laptop had under 1 GB free), so lyrics are never all
+  in memory.
+- **Corpus report:**
+  - 400,000 songs by 58,092 artists; 145M lyric words (whitespace tokens), median 311 per song.
+  - Views: median 4,976, max 17.6M. The view cutoff is 1,683 (down from 1,796 after the non-song pages
+    were removed and the corpus refilled); all 8 force-included answers sit below it (minimum 53).
+  - Years: median 2015, heavily recent (60% from 2010–2019). 3,169 songs from 2022–2023, since the
+    dataset ends in 2021. 143 songs have an implausible Genius year (< 1900).
+  - Tags: rap 35%, pop 31%, rock 24%, R&B 7%, country 3%. The mix shifts strongly with decade: pop and
+    rock dominate before 1990, and rap rises to over 40% from the 2010s.
+  - Most-represented artists are rappers (Lil Wayne 895, Juice WRLD 866, Gucci Mane 770).
+  - The test answers span 1959–2020, mostly 1980s–2010s, so they're older than the typical corpus
+    song: a recency-biased corpus doesn't favour them.
+- **The rubric's corpus size (≈ 200k) is out of date:** we use 400k because the 200k corpus held only
+  18 of 35 answers (Nov 29–30).
+- **Charts:** corpus years with answer years, tags, tag mix by decade, views and lyric length, clue
+  types, judgment grades and pool growth, main results, the step-by-step component chart, an answer
+  rank heatmap (query × system), Success@k, per-query nDCG difference against the baseline, the
+  bootstrap distribution, a forest plot of all comparisons, and phoneme coverage.
+- **Small refactor:** `significance.bootstrap_means` now returns the resampled means so the notebook
+  can plot the same distribution the test uses. Output unchanged.
+- **New dev dependencies:** matplotlib, ipykernel, nbconvert.
