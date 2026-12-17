@@ -629,3 +629,34 @@ hit along the way. Newest entries at the bottom.
   have phonemes, and the trigrams they form across word boundaries (IH_NG_L, NG_L_AH: "-ing love")
   match the query's "*something something* love me now". Songs gaining trigrams helps some queries
   and costs others.
+
+## Dec 16: paired bootstrap test (A1)
+
+- **`significance.py`:** a paired bootstrap on per-query scores. It resamples the 35 queries with
+  replacement (100,000 times, seed 0), keeping each query's two scores together, and recomputes the
+  mean difference. 95% CI = 2.5th–97.5th percentiles. p-value: the bootstrap distribution is shifted
+  to mean 0, and p is the share of shifted means at least as far from 0 as the observed difference
+  (two-sided; Sakai 2006's form). Queries with no lyric clue count (both systems score 0 or near 0).
+- **The contract's test:** best system (phonetic + expansion, with G2P) vs best baseline. The B-level
+  baselines are BM25 raw and BM25 lyric-only; lyric-only is the better one.
+
+  | Comparison (nDCG@10 unless noted) | Means | Diff [95% CI] | p | W/L/T |
+  |---|---|---|---|---|
+  | **Phonetic + expansion vs BM25 lyrics** | 0.383 vs 0.243 | +0.140 [+0.053, +0.235] | **0.003** | 17/8/10 |
+  | same, MRR@10 | 0.351 vs 0.181 | +0.169 [+0.064, +0.290] | 0.004 | 9/1/25 |
+
+  The improvement is significant at 0.05 on both metrics.
+- **Exploratory comparisons** (no correction for multiple tests, so read them as indications):
+
+  | Comparison (nDCG@10) | Means | Diff [95% CI] | p |
+  |---|---|---|---|
+  | Phonetic + expansion vs LLM top-10 | 0.383 vs 0.259 | +0.123 [−0.037, +0.285] | 0.14 |
+  | Phonetic + expansion vs segmented (word) | 0.383 vs 0.287 | +0.095 [+0.014, +0.187] | 0.03 |
+  | Segmented vs BM25 lyrics (the boost) | 0.287 vs 0.243 | +0.044 [+0.002, +0.090] | 0.049 |
+  | Phonetic + expansion vs phonetic (the expansion) | 0.383 vs 0.354 | +0.029 [−0.001, +0.065] | 0.08 |
+  | Phonetic with G2P vs CMU only | 0.354 vs 0.360 | −0.006 [−0.034, +0.017] | 0.62 |
+
+  - Phonemes beat words even with the boost on both (p 0.03).
+  - The LLM is not beaten significantly: it wins or loses big on individual queries (15/14/6), so
+    the variance is high. It is a pooling source in the contract, not a baseline, but worth stating.
+  - Query expansion and G2P effects are within noise at 35 queries, as expected for their size.

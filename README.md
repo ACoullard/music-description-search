@@ -91,3 +91,8 @@ overrides an earlier one) and TREC qrels to `labels/qrels.txt`. Already-judged s
 nDCG@10 with graded gains, MRR@10 of the grade-3 song, and Success@10. `judged@10` is the share of
 top-10 songs that have a judgment; anything under 100% needs pool completion first. `--per-query`
 prints each query's scores.
+
+`uv run significance.py [system] [baseline]` runs a paired bootstrap test on per-query nDCG@10
+(100,000 resamples of the 35 queries; `--metric mrr@10` for others). With no arguments it compares
+the best system (`bm25_phonetic_expanded`) with the best baseline (`bm25_lyrics`) and prints the mean
+difference, its 95% interval, and a two-sided p-value.
